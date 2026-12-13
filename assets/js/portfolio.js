@@ -41,7 +41,8 @@
     en: {
       pageTitle: 'Gerges Sabry — Full-Stack Software Engineer',
       navHome: 'Home',
-      navMission: 'Space Hub',
+      navCyber: 'Cyber Lab',
+      navArcade: 'Arcade',
       navLab: 'Code Lab',
       navAbout: 'About',
       navServices: 'Services',
@@ -80,7 +81,7 @@
       labRunBtn: '▶ Run Script',
       labCopyBtn: 'Copy',
       labReplayBtn: 'Replay',
-      labCmdPlaceholder: 'Type a command (try: help, game, iss, warp, joke, hire)...',
+      labCmdPlaceholder: 'Type a command (try: help, breach test@example.com, game, cipher, pass)...',
       copiedCode: 'Code snippet copied to clipboard!',
 
       aboutEyebrow: 'About Me',
@@ -275,7 +276,8 @@
     ar: {
       pageTitle: 'جرجس صبري — مهندس برمجيات Full-Stack',
       navHome: 'الرئيسية',
-      navMission: 'غرفة الفضاء',
+      navCyber: 'الأمن السيبراني',
+      navArcade: 'الألعاب',
       navLab: 'معمل الكود',
       navAbout: 'نبذة عني',
       navServices: 'الخدمات',
@@ -314,7 +316,7 @@
       labRunBtn: '▶ تشغيل السكريبت',
       labCopyBtn: 'نسخ',
       labReplayBtn: 'إعادة',
-      labCmdPlaceholder: 'اكتب أمراً (جرّب: help, game, iss, warp, joke, hire)...',
+      labCmdPlaceholder: 'اكتب أمراً (جرّب: help, breach test@example.com, game, cipher, pass)...',
       copiedCode: 'تم نسخ الكود بنجاح!',
 
       aboutEyebrow: 'نبذة عني',
@@ -660,12 +662,12 @@
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = w < 640 ? 18 : w < 1024 ? 30 : 44;
+      const count = w < 640 ? 24 : w < 1024 ? 42 : 64;
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
+        vx: (Math.random() - 0.5) * 0.62,
+        vy: (Math.random() - 0.5) * 0.62,
         r: Math.random() * 1.9 + 1.2,
         phase: Math.random() * Math.PI * 2,
         kind: i % 3,
@@ -712,9 +714,7 @@
       ctx.font = '600 12px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       const speedMul = currentPalette === 'matrix' ? 1.45 : 1;
-      // Cosmic Edition: code rain only appears in the Matrix vibe
-      const rainCount = currentPalette === 'matrix' ? rainCols.length : 0;
-      for (let i = 0; i < rainCount; i++) {
+      for (let i = 0; i < rainCols.length; i++) {
         const col = rainCols[i];
         col.y += col.speed * speedMul;
         if (col.y - col.len * 18 > h) {
@@ -1365,7 +1365,7 @@ echo "Status: OPEN FOR FULL-STACK ROLES & PROJECTS"`,
       printConsoleLines([
         `<span class="ide-log-cyan">$ help</span>`,
         `<span class="ide-log-ok">Commands:</span> whoami · projects · joke · matrix · synth · ember · aurora · confetti · hire · clear`,
-        `<span class="ide-log-gold">🚀 Space:</span> game · iss · launch · moon · crew · warp · badges · sound · fact`,
+        `<span class="ide-log-gold">🛡️ Cyber & Games:</span> breach &lt;email&gt; · pass · dns · jwt · game · cipher · badges · sound`,
       ]);
       return;
     }
@@ -1427,8 +1427,8 @@ echo "Status: OPEN FOR FULL-STACK ROLES & PROJECTS"`,
       document.getElementById('contact')?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       return;
     }
-    const extLines = window.Cosmos && typeof window.Cosmos.terminal === 'function'
-      ? window.Cosmos.terminal(cmd, currentLang)
+    const extLines = window.Cyber && typeof window.Cyber.terminal === 'function'
+      ? window.Cyber.terminal(cmd, currentLang)
       : null;
     if (Array.isArray(extLines) && extLines.length) {
       printConsoleLines([`<span class="ide-log-cyan">$ ${rawCmd.replace(/</g, '&lt;')}</span>`, ...extLines]);
@@ -2088,7 +2088,7 @@ echo "Status: OPEN FOR FULL-STACK ROLES & PROJECTS"`,
       { label: ar ? 'نسخ البريد الإلكتروني (support@gergessabry.xyz)' : 'Copy Email (support@gergessabry.xyz)', hint: 'COPY', run: () => copyText('support@gergessabry.xyz', translations[currentLang].copiedEmail) },
       { label: ar ? 'فتح مستودع Nexus ERP POS على GitHub' : 'Open Nexus ERP POS on GitHub', hint: 'GITHUB', run: () => window.open('https://github.com/GergessabryKahool/nexus-erp-pos', '_blank', 'noopener,noreferrer') },
       { label: ar ? 'تحميل السيرة الذاتية (CV)' : 'Open / Download CV', hint: 'CV', run: () => window.open('https://drive.google.com/file/d/1H2krislh80V8bNEhWDnDR8QcskormqxM/view?usp=drivesdk', '_blank', 'noopener,noreferrer') },
-      ...(window.Cosmos && typeof window.Cosmos.commands === 'function' ? window.Cosmos.commands(ar) : []),
+      ...(window.Cyber && typeof window.Cyber.commands === 'function' ? window.Cyber.commands(ar) : []),
     ];
   }
 
@@ -2186,7 +2186,7 @@ echo "Status: OPEN FOR FULL-STACK ROLES & PROJECTS"`,
     applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
   });
 
-  // Public bridge for the Cosmic Edition modules (cosmos.js / mission.js / game.js)
+  // Public bridge for Cyber Lab & Arcade modules (cyber.js / arcade.js)
   window.GS = {
     toast: showToast,
     confetti: launchConfetti,
