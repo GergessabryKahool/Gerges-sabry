@@ -15,8 +15,9 @@
   <link rel="icon" href="assets/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/portfolio.css" />
+  <link rel="stylesheet" href="assets/css/cosmos.css" />
   <script>
     (function () {
       try {
@@ -33,6 +34,12 @@
         }
         if (localStorage.getItem('gs-fx') === 'off') {
           document.documentElement.classList.add('fx-off');
+        }
+        if (sessionStorage.getItem('gs-intro') === '1') {
+          document.documentElement.classList.add('intro-seen');
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('no-intro');
         }
       } catch (e) {}
     })();
@@ -56,6 +63,45 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cosmic Launch Sequence Overlay (First Visit / Replayable) -->
+  <div class="launch-intro" id="launch-intro" role="dialog" aria-label="Orbital launch sequence">
+    <div class="li-core">
+      <div class="li-rings" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <div class="li-count" id="li-count">3</div>
+      </div>
+      <div class="li-title" id="li-title">GERGES SABRY ORBITAL STATION · PRE-LAUNCH</div>
+      <div class="li-log" id="li-log"></div>
+      <div class="li-bar"><i id="li-bar-fill"></i></div>
+    </div>
+    <button type="button" class="li-skip" id="li-skip">SKIP LAUNCH →</button>
+  </div>
+
+  <!-- Deep-Space Universe Starfield + Nebula + Warp Flash -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="warp-flash" id="warp-flash" aria-hidden="true"></div>
+
+  <!-- Rocket Altitude Telemetry HUD (Desktop) -->
+  <aside class="rocket-hud" id="rocket-hud" aria-hidden="true">
+    <div class="rh-track">
+      <div class="rh-fill"></div>
+      <div class="rh-rocket">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 3C19.5 8.5 21 14 21 21H11C11 14 12.5 8.5 16 3Z" fill="currentColor"/>
+          <circle cx="16" cy="12" r="2.2" fill="#38bdf8"/>
+          <path d="M11 17L6 22L11 21Z" fill="#e0b354"/>
+          <path d="M21 17L26 22L21 21Z" fill="#e0b354"/>
+          <path class="rh-flame" d="M13 21L16 30L19 21Z" fill="#fb923c"/>
+        </svg>
+      </div>
+    </div>
+    <div class="rh-readout">
+      <b id="rh-alt">0 km</b>
+      <em id="rh-zone">LAUNCHPAD</em>
+    </div>
+  </aside>
 
   <!-- Living Aurora Mesh Orbs -->
   <div class="bg-mesh" aria-hidden="true">
@@ -92,6 +138,7 @@
   <!-- Floating Vertical Section Minimap Rail (Desktop) -->
   <aside class="section-rail" aria-label="Quick section navigation">
     <a href="#home" class="rail-dot is-active" data-rail-i18n="navHome" data-rail-label="Home" aria-label="Home"></a>
+    <a href="#mission-control" class="rail-dot" data-rail-i18n="navMission" data-rail-label="Space Hub" aria-label="Space Hub"></a>
     <a href="#code-lab" class="rail-dot" data-rail-i18n="navLab" data-rail-label="Code Lab" aria-label="Code Lab"></a>
     <a href="#about" class="rail-dot" data-rail-i18n="navAbout" data-rail-label="About" aria-label="About"></a>
     <a href="#services" class="rail-dot" data-rail-i18n="navServices" data-rail-label="Services" aria-label="Services"></a>
@@ -115,17 +162,21 @@
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
           <li><a href="#home" class="active" data-i18n="navHome">Home</a></li>
+          <li><a href="#mission-control" data-i18n="navMission">Space Hub</a></li>
           <li><a href="#code-lab" data-i18n="navLab">Code Lab</a></li>
           <li><a href="#about" data-i18n="navAbout">About</a></li>
           <li><a href="#services" data-i18n="navServices">Services</a></li>
           <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
           <li><a href="#estimator" data-i18n="navEstimator">Estimate</a></li>
-          <li><a href="#experience" data-i18n="navExperience">Experience</a></li>
           <li><a href="#contact" data-i18n="navContact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-controls">
+        <button type="button" class="icon-control sound-toggle" id="sound-toggle" aria-label="Toggle Cosmic Ambient Sound" aria-pressed="false" title="Ambient Space Audio">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
         <button type="button" class="icon-control fx-active" id="fx-toggle" aria-label="Toggle visual effects" aria-pressed="true" title="Toggle Interactive FX">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
           <span>FX</span>
@@ -157,6 +208,7 @@
   <!-- Mobile Navigation Drawer -->
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
     <a href="#home" data-i18n="navHome">Home</a>
+    <a href="#mission-control" data-i18n="navMission">Space Hub</a>
     <a href="#code-lab" data-i18n="navLab">Code Lab</a>
     <a href="#about" data-i18n="navAbout">About</a>
     <a href="#services" data-i18n="navServices">Services</a>
@@ -170,6 +222,10 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section id="home" class="hero">
+      <div class="hero-planet" aria-hidden="true">
+        <div class="hp-ring"></div>
+        <div class="hp-sphere"></div>
+      </div>
       <div class="container">
         <div class="hero-grid">
           <div>
@@ -178,6 +234,11 @@
                 <span class="status-dot" aria-hidden="true"></span>
                 <span data-i18n="availability">Available for Full-Stack Roles &amp; Select Projects</span>
               </div>
+              <div class="signal-pill" id="signal-pill">
+                <i aria-hidden="true"></i>
+                <span id="signal-text">CAIRO GROUND LINK · 30.04°N 31.23°E</span>
+              </div>
+              <button type="button" class="warp-pill-btn" id="hero-warp-btn" data-cosmos-i18n="heroWarpBtn">⚡ Engage Warp</button>
               <div class="clock-pill" aria-label="Local time in Cairo">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span id="cairo-clock">Cairo · UTC+2</span>
@@ -235,6 +296,7 @@
 
           <div class="hero-visual">
             <div class="portrait-stage">
+              <div class="orbit-moon-path" aria-hidden="true"><div class="orbit-moon"></div></div>
               <div class="floating-chip chip-top" aria-hidden="true">⚡ Next.js 15 · React 19</div>
               <div class="floating-chip chip-mid" aria-hidden="true">🐘 PostgreSQL ACID</div>
               <div class="portrait-tilt-wrap" id="hero-tilt">
@@ -327,6 +389,200 @@
               <span class="orbit-meta"><strong>Docker</strong><small>RTL / LTR</small></span>
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Space Mission Control Hub (Live ISS + Launches + JWST Gallery + Crew + Calculator + Moon + Radio + Game) -->
+    <section id="mission-control" class="section section-alt">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow" data-mc-i18n="eyebrow">Live Orbital Telemetry</div>
+          <h2 class="section-title" data-mc-i18n="title">Space Mission Control Hub</h2>
+          <p class="section-desc" data-mc-i18n="desc">Track the International Space Station in real time, watch the next orbital rocket countdown, browse JWST captures, calculate your weight across planets, or defend orbit in Bug Blaster.</p>
+        </div>
+
+        <div class="mc-grid">
+          <!-- 1. Live ISS Tracker -->
+          <article class="mc-card mc-wide mc-iss" id="mc-iss-card" data-reveal>
+            <div class="mc-head">
+              <span class="mc-label"><i class="live-dot is-ok" aria-hidden="true"></i><span data-mc-i18n="issLabel">LIVE ISS TELEMETRY</span></span>
+              <div class="iss-toolbar">
+                <span class="mc-chip" id="iss-status-chip">LIVE · 6s SYNC</span>
+                <button type="button" class="mc-btn" id="iss-refresh-btn" data-mc-i18n="issRefresh">Sync</button>
+              </div>
+            </div>
+
+            <div class="iss-map" id="iss-map" aria-label="Live International Space Station world ground track">
+              <svg viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+                <g class="iss-grid">
+                  <line x1="0" y1="45" x2="360" y2="45" />
+                  <line x1="0" y1="90" x2="360" y2="90" />
+                  <line x1="0" y1="135" x2="360" y2="135" />
+                  <line x1="90" y1="0" x2="90" y2="180" />
+                  <line x1="180" y1="0" x2="180" y2="180" />
+                  <line x1="270" y1="0" x2="270" y2="180" />
+                </g>
+                <path class="iss-trail-past" id="iss-trail-past" d="" />
+                <path class="iss-trail-future" id="iss-trail-future" d="" />
+                <circle class="iss-footprint" id="iss-footprint" cx="211.24" cy="59.96" r="18" />
+                <circle class="iss-home" cx="211.24" cy="59.96" r="2.2">
+                  <title>Cairo Ground Station</title>
+                </circle>
+                <g id="iss-marker" transform="translate(211.24, 59.96)">
+                  <circle class="iss-marker-pulse" cx="0" cy="0" r="6" />
+                  <circle cx="0" cy="0" r="2.6" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.9" />
+                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#fde68a" stroke-width="1.2" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="iss-stats">
+              <div class="iss-stat"><small data-mc-i18n="issLat">LATITUDE</small><strong id="iss-lat">--.--°</strong></div>
+              <div class="iss-stat"><small data-mc-i18n="issLon">LONGITUDE</small><strong id="iss-lon">--.--°</strong></div>
+              <div class="iss-stat"><small data-mc-i18n="issAlt">ALTITUDE</small><strong id="iss-alt">420 km</strong></div>
+              <div class="iss-stat"><small data-mc-i18n="issVel">VELOCITY</small><strong id="iss-vel">27,600 km/h</strong></div>
+            </div>
+            <div class="iss-over" id="iss-over">Syncing orbital telemetry...</div>
+          </article>
+
+          <!-- 2. Next Rocket Launch & Countdown -->
+          <article class="mc-card mc-launch" id="mc-launch-card" data-reveal data-delay="60">
+            <div class="mc-head">
+              <span class="mc-label"><i class="live-dot" aria-hidden="true"></i><span data-mc-i18n="launchLabel">NEXT ORBITAL LAUNCH</span></span>
+              <span class="mc-chip" id="launch-status-chip">SCHEDULE</span>
+            </div>
+
+            <div class="launch-hero" id="launch-hero">
+              <div class="launch-name">Loading next rocket launch...</div>
+            </div>
+
+            <div class="countdown" aria-label="Countdown to next launch">
+              <div><b id="cd-days">00</b><small data-mc-i18n="launchDays">DAYS</small></div>
+              <div><b id="cd-hrs">00</b><small data-mc-i18n="launchHrs">HRS</small></div>
+              <div><b id="cd-min">00</b><small data-mc-i18n="launchMin">MIN</small></div>
+              <div><b id="cd-sec">00</b><small data-mc-i18n="launchSec">SEC</small></div>
+            </div>
+
+            <ul class="launch-list" id="launch-list"></ul>
+          </article>
+
+          <!-- 3. Deep-Space Observatory Gallery -->
+          <article class="mc-card mc-half mc-gallery" id="mc-gallery-card" data-reveal>
+            <div class="mc-head">
+              <span class="mc-label" data-mc-i18n="galleryLabel">DEEP-SPACE OBSERVATORY</span>
+              <span class="mc-chip" id="gallery-tag">JWST · NIRCam</span>
+            </div>
+
+            <div class="gallery-stage" id="gallery-stage" role="button" tabindex="0" aria-label="Open full-screen deep-space capture">
+              <img id="gallery-img" src="assets/img/space/gallery/deep-field.jpg" alt="Webb's First Deep Field" loading="lazy" />
+              <div class="gallery-caption">
+                <h4 id="gallery-title">Webb's First Deep Field</h4>
+                <p id="gallery-desc"></p>
+              </div>
+            </div>
+
+            <div class="gallery-nav">
+              <button type="button" class="mc-btn" id="gallery-prev" data-mc-i18n="galleryPrev">← Prev</button>
+              <div class="gallery-dots" id="gallery-dots" aria-label="Gallery slides"></div>
+              <button type="button" class="mc-btn" id="gallery-next" data-mc-i18n="galleryNext">Next →</button>
+            </div>
+          </article>
+
+          <!-- 4. Live Humans Currently in Space -->
+          <article class="mc-card mc-half mc-crew" id="mc-crew-card" data-reveal data-delay="60">
+            <div class="mc-head">
+              <span class="mc-label"><i class="live-dot is-ok" aria-hidden="true"></i><span data-mc-i18n="crewLabel">HUMANS IN ORBIT</span></span>
+              <span class="mc-chip" id="crew-expedition">EXPEDITION</span>
+            </div>
+
+            <div class="crew-count">
+              <b id="crew-number">--</b>
+              <span class="mc-sub" data-mc-i18n="crewSub">Currently aboard orbital stations</span>
+            </div>
+
+            <div class="crew-list" id="crew-list">
+              <div class="mc-skeleton" style="height:44px"></div>
+              <div class="mc-skeleton" style="height:44px"></div>
+              <div class="mc-skeleton" style="height:44px"></div>
+            </div>
+          </article>
+
+          <!-- 5. Solar System Weight & Age Calculator -->
+          <article class="mc-card mc-calc" id="mc-calc-card" data-reveal>
+            <div class="mc-head">
+              <span class="mc-label" data-mc-i18n="calcLabel">SOLAR SYSTEM LAB</span>
+              <span class="mc-chip">6 WORLDS</span>
+            </div>
+
+            <div class="calc-inputs">
+              <label>
+                <span data-mc-i18n="calcWeight">Your Earth Weight (kg)</span>
+                <input type="number" id="calc-weight" min="1" max="999" value="70" />
+              </label>
+              <label>
+                <span data-mc-i18n="calcAge">Your Earth Age (yrs)</span>
+                <input type="number" id="calc-age" min="1" max="200" value="24" />
+              </label>
+            </div>
+
+            <div class="planet-grid" id="planet-grid"></div>
+          </article>
+
+          <!-- 6. Live Moon Phase & Telemetry -->
+          <article class="mc-card mc-moon" id="mc-moon-card" data-reveal data-delay="60">
+            <div class="mc-head">
+              <span class="mc-label" data-mc-i18n="moonLabel">LUNAR TELEMETRY</span>
+              <span class="mc-chip" id="moon-illum-chip">--%</span>
+            </div>
+
+            <div class="moon-wrap">
+              <svg class="moon-svg" id="moon-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                  <radialGradient id="moonGlow" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#f8fafc" />
+                    <stop offset="65%" stop-color="#cbd5e1" />
+                    <stop offset="100%" stop-color="#64748b" />
+                  </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="44" fill="#0f172a" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
+                <path id="moon-lit-path" fill="url(#moonGlow)" d="" />
+              </svg>
+              <div>
+                <h4 class="moon-name" id="moon-name">Lunar Phase</h4>
+                <div class="moon-facts" id="moon-facts"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Deep-Space Radio Transmission -->
+          <article class="mc-card mc-radio" id="mc-radio-card" data-reveal data-delay="120">
+            <div class="mc-head">
+              <span class="mc-label"><i class="live-dot is-ok" aria-hidden="true"></i><span data-mc-i18n="radioLabel">DEEP-SPACE RADIO</span></span>
+              <button type="button" class="mc-btn" id="radio-next-btn" data-mc-i18n="radioBtn">Next Signal 📡</button>
+            </div>
+
+            <div class="transmission" id="radio-transmission" aria-live="polite"></div>
+          </article>
+
+          <!-- 8. Cosmic Bug Blaster Space Arcade -->
+          <article class="mc-card mc-full game-teaser mc-game" id="mc-game-card" data-reveal>
+            <div class="mc-game-inner">
+              <div>
+                <div class="mc-head" style="justify-content:flex-start;gap:12px;">
+                  <span class="mc-label" data-mc-i18n="gameLabel">SPACE ARCADE MISSION</span>
+                  <span class="mc-chip">60 FPS · KEYBOARD / TOUCH</span>
+                </div>
+                <div class="gt-art" aria-hidden="true">🛸 👾 🚀</div>
+                <h3 class="mc-title" data-mc-i18n="gameTitle">Cosmic Bug Blaster</h3>
+                <p class="mc-sub" data-mc-i18n="gameDesc">Pilot Gerges’s starfighter through deep space! Vaporize 404 Drones, Null Asteroids, Memory Leak Cruisers, and Production Outage Bosses.</p>
+                <div class="gt-best"><span data-mc-i18n="gameBestPrefix">PERSONAL BEST:</span> <strong id="gt-best-val">0</strong></div>
+              </div>
+              <div class="mc-game-actions">
+                <button type="button" class="btn btn-primary magnetic" id="mc-play-game-btn" data-mc-i18n="gamePlayBtn">Launch Mission 🚀</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1260,6 +1516,15 @@
     </section>
   </main>
 
+  <!-- Earth Horizon & Return to Orbit Launchpad -->
+  <div class="earth-horizon">
+    <div class="earth-arc" aria-hidden="true"></div>
+    <div class="earth-cta">
+      <p data-cosmos-i18n="earthCtaLabel">VIEWING EARTH FROM LOW ORBIT</p>
+      <button type="button" class="btn btn-primary magnetic" id="return-orbit-btn" data-cosmos-i18n="returnOrbitBtn">Return to Orbit 🚀</button>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -1269,13 +1534,21 @@
         <a href="https://github.com/GergessabryKahool" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="#home" data-i18n="backToTop">Back to top ↑</a>
       </div>
+      <div class="footer-credits" data-cosmos-i18n="footerCredits">Live Space Telemetry: WhereTheISS · Launch Library 2 · Public-Domain NASA/ESA/JWST Imagery</div>
     </div>
   </footer>
 
-  <!-- Floating Quick Actions Dock (Back to Top + Playful Kudos + WhatsApp) -->
+  <!-- Floating Quick Actions Dock (Back to Top + Bug Blaster + Explorer Badges + Kudos + WhatsApp) -->
   <div class="floating-dock">
     <button type="button" class="dock-btn dock-top" id="dock-top" aria-label="Back to top" title="Back to top">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+    <button type="button" class="dock-btn dock-game" id="dock-game" aria-label="Play Cosmic Bug Blaster game" title="Play Bug Blaster 👾">
+      <span aria-hidden="true">👾</span>
+    </button>
+    <button type="button" class="dock-btn dock-badges" id="dock-badges" aria-label="Open Explorer Mission Log" title="Explorer Badges 🏅">
+      <span aria-hidden="true">🏅</span>
+      <span class="kudos-badge" id="badges-count">0/8</span>
     </button>
     <button type="button" class="dock-btn dock-kudos" id="dock-kudos" aria-label="Send kudos applause" title="Send Kudos 👏">
       <span aria-hidden="true">👏</span>
@@ -1322,6 +1595,85 @@
     </div>
   </div>
 
+  <!-- Explorer Achievement Toast -->
+  <div class="achv-pop" id="achv-pop" role="status" aria-live="polite">
+    <div class="achv-icon" aria-hidden="true">🚀</div>
+    <div>
+      <small>EXPLORER BADGE UNLOCKED</small>
+      <strong>Mission Liftoff</strong>
+      <span>Entered Gerges Cosmic Orbit</span>
+    </div>
+  </div>
+
+  <!-- Explorer Mission Log Slide-Out Panel -->
+  <div class="bp-backdrop" id="bp-backdrop"></div>
+  <aside class="badges-panel" id="badges-panel" role="dialog" aria-modal="true" aria-labelledby="bp-title" aria-hidden="true">
+    <div class="bp-head">
+      <div>
+        <h3 id="bp-title">Explorer Mission Log</h3>
+        <p class="mc-sub" id="bp-sub">Explore features across the site to unlock all badges</p>
+      </div>
+      <button type="button" class="bp-close" id="bp-close" aria-label="Close Explorer Log">&times;</button>
+    </div>
+
+    <div class="bp-rank">
+      <svg class="bp-ring" id="bp-ring" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bpGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#e0b354" />
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="32" cy="32" r="26" />
+        <circle class="bar" id="bp-ring-bar" cx="32" cy="32" r="26" />
+        <text x="32" y="37" text-anchor="middle" id="bp-ring-text">0/8</text>
+      </svg>
+      <div>
+        <small id="bp-rank-kicker">CURRENT RANK</small>
+        <strong id="bp-rank-name">Space Cadet</strong>
+        <span id="bp-rank-sub">0 of 8 badges discovered</span>
+      </div>
+    </div>
+
+    <div class="bp-list" id="bp-list"></div>
+
+    <div class="bp-foot">
+      <span id="bp-foot-hint">Saved automatically in browser</span>
+      <button type="button" class="mc-btn" id="bp-reset">Reset Log</button>
+    </div>
+  </aside>
+
+  <!-- Deep-Space Observatory Fullscreen Lightbox -->
+  <div class="cosmo-viewer" id="cosmo-viewer" role="dialog" aria-modal="true" aria-label="Cosmic Observatory Viewer" aria-hidden="true">
+    <button type="button" class="game-close cv-close" id="cv-close" aria-label="Close space viewer">&times;</button>
+    <figure>
+      <img id="cv-img" src="" alt="" />
+      <figcaption id="cv-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Cosmic Bug Blaster Space Arcade Modal -->
+  <div class="game-modal" id="game-modal" role="dialog" aria-modal="true" aria-label="Cosmic Bug Blaster Arcade" aria-hidden="true">
+    <div class="game-shell">
+      <canvas id="game-canvas"></canvas>
+      <div class="game-hud">
+        <div class="gh-group">
+          <span id="gh-score">SCORE: 0</span>
+          <span id="gh-wave">WAVE 1</span>
+        </div>
+        <div class="gh-group">
+          <b id="gh-lives">♥♥♥</b>
+          <span id="gh-best">BEST: 0</span>
+          <button type="button" class="game-close" id="game-close" aria-label="Close game">&times;</button>
+        </div>
+      </div>
+      <div class="game-overlay" id="game-overlay"></div>
+    </div>
+  </div>
+
   <script src="assets/js/portfolio.js" defer></script>
+  <script src="assets/js/cosmos.js" defer></script>
+  <script src="assets/js/mission.js" defer></script>
+  <script src="assets/js/game.js" defer></script>
 </body>
 </html>
