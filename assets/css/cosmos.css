@@ -349,11 +349,11 @@ html.no-intro .launch-intro {
 
 .rh-readout {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   line-height: 1.35;
   text-align: center;
   color: var(--muted);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 6px 8px;
@@ -364,7 +364,7 @@ html.no-intro .launch-intro {
 
 .rh-readout b {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   color: var(--cyan);
 }
 
@@ -372,7 +372,7 @@ html.no-intro .launch-intro {
   font-style: normal;
   display: block;
   color: var(--gold);
-  font-size: 0.56rem;
+  font-size: 0.69rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -702,9 +702,9 @@ html[lang='ar'] .warp-pill-btn {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cyan);
 }
@@ -756,13 +756,13 @@ html[lang='ar'] .mc-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   border: 1px solid var(--border);
-  color: var(--muted);
+  color: var(--text-secondary);
   background: rgba(2, 6, 23, 0.35);
   white-space: nowrap;
 }
@@ -900,8 +900,8 @@ html[data-theme='light'] .iss-stat {
 .iss-stat small {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
   color: var(--muted);
   text-transform: uppercase;
 }
@@ -1010,8 +1010,8 @@ html[data-theme='light'] .countdown div {
 
 .countdown small {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
@@ -1088,6 +1088,7 @@ html[data-theme='light'] .launch-list li {
   color: #f8fafc;
 }
 
+.gallery-caption h3,
 .gallery-caption h4 {
   margin: 0 0 4px;
   font-size: 1.02rem;
@@ -1178,10 +1179,7 @@ html[data-theme='light'] .launch-list li {
   font-family: var(--font-space);
   font-size: 3rem;
   line-height: 1;
-  background: linear-gradient(135deg, var(--cyan), var(--violet));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--cyan);
 }
 
 .crew-list {
@@ -1474,8 +1472,8 @@ html[data-theme='light'] .site-footer {
 
 .footer-credits {
   width: 100%;
-  font-size: 0.7rem;
-  opacity: 0.7;
+  font-size: 0.78rem;
+  opacity: 0.92;
 }
 
 /* Rocket launched by "Return to orbit" */
@@ -1559,8 +1557,8 @@ html[dir='rtl'] .achv-pop {
 .achv-pop small {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
   color: #fde68a;
 }
 
@@ -1678,8 +1676,8 @@ html[data-theme='light'] .badges-panel {
 .bp-rank small {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
+  font-size: 0.69rem;
+  letter-spacing: 0.12em;
   color: var(--cyan);
 }
 
@@ -1725,7 +1723,7 @@ html[data-theme='light'] .bp-item {
 
 .bp-item span {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--muted);
   line-height: 1.4;
 }
@@ -1784,7 +1782,7 @@ html[data-theme='light'] .bp-item.is-unlocked {
 .ufo svg {
   width: 100%;
   height: 100%;
-  animation: ufoWobble 0.9s ease-in-out infinite alternate;
+  animation: ufoWobble 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
 @keyframes ufoWobble {
@@ -1909,10 +1907,7 @@ html[data-theme='light'] .bp-item.is-unlocked {
   font-family: var(--font-space);
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   line-height: 1.1;
-  background: linear-gradient(115deg, #fde68a, #38bdf8 60%, #c084fc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fde68a;
 }
 
 html[lang='ar'] .go-box h3 {
