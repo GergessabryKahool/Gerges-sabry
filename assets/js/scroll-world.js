@@ -17,7 +17,7 @@
     curtain: document.getElementById('sw-curtain'),
     curtainStatus: document.getElementById('sw-curtain-status'),
     curtainTip: document.getElementById('sw-curtain-tip'),
-    enterSound: document.getElementById('sw-enter-sound'),
+    enterFilm: document.getElementById('sw-enter-film'),
     enterSilent: document.getElementById('sw-enter-silent'),
     seqFile: document.getElementById('sw-seq-file'),
     speedPill: document.getElementById('sw-speed-pill'),
@@ -274,7 +274,7 @@
     oscLow: null,
     oscMid: null,
     musicOn: false,
-    sfxOn: true,
+    sfxOn: false,
     lastScene: 0
   };
   var CHORDS = [
@@ -703,8 +703,8 @@
         ? 'الأنظمة متصلة · 6 مشاهد · 00:00:54:00'
         : 'SYSTEMS ONLINE · 6 SCENES · 00:00:54:00';
     }
-    if (dom.enterSound) dom.enterSound.textContent = ar ? '▶ ادخل بالصوت والموسيقى' : '▶ ENTER WITH SOUND';
-    if (dom.enterSilent) dom.enterSilent.textContent = ar ? 'دخول صامت' : 'ENTER SILENT';
+    if (dom.enterFilm) dom.enterFilm.textContent = ar ? '▶ شاهد الفيلم' : '▶ WATCH FILM';
+    if (dom.enterSilent) dom.enterSilent.textContent = ar ? 'دخول للموقع ↓' : 'SKIP TO SITE ↓';
     if (dom.curtainTip) {
       dom.curtainTip.textContent = ar
         ? 'اسكرول للطيران داخل المشاهد · أو استخدم مفاتيح [J] [K] [L]'
@@ -850,13 +850,10 @@
     images[idx] = img;
   });
 
-  // Curtain Actions
-  if (dom.enterSound) {
-    dom.enterSound.addEventListener('click', function () {
+  // Curtain Actions (100% silent by default; sound starts only via MUSIC / SFX controls)
+  if (dom.enterFilm) {
+    dom.enterFilm.addEventListener('click', function () {
       dismissCurtain();
-      setMusic(true);
-      audio.sfxOn = true;
-      if (dom.sfxBtn) dom.sfxBtn.setAttribute('aria-pressed', 'true');
       autoPlaying = true;
       updatePlayUI();
     });
@@ -865,8 +862,10 @@
   if (dom.enterSilent) {
     dom.enterSilent.addEventListener('click', function () {
       dismissCurtain();
-      autoPlaying = true;
+      autoPlaying = false;
       updatePlayUI();
+      var home = document.getElementById('home');
+      if (home) home.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   }
 
