@@ -177,40 +177,57 @@
   </nav>
 
   <main id="main-content">
-    <!-- Scroll-World Continuous Workflow Fly-Through Film -->
-    <section id="scroll-world" class="scroll-world" aria-label="Interactive Engineering Workflow Film">
+    <!-- Scroll-World Interactive 3D Coding Cinema Film -->
+    <section id="scroll-world" class="scroll-world" aria-label="Interactive Coding Cinema Film">
       <div class="sw-sticky">
         <canvas id="sw-canvas" aria-hidden="true"></canvas>
+        <div class="sw-film-grain" aria-hidden="true"></div>
         <div class="sw-vignette" aria-hidden="true"></div>
 
-        <div class="sw-topbar">
-          <div class="sw-brand-pill">
-            <i aria-hidden="true"></i>
-            <span id="sw-brand-text">ENGINEERING WORKFLOW · SCROLL TO FLY</span>
-          </div>
-          <div class="sw-pipeline" id="sw-pipeline" role="group" aria-label="Workflow chapters"></div>
-          <button type="button" class="sw-skip-btn" id="sw-skip-btn">Skip Film ↓</button>
-        </div>
-
-        <div class="sw-bottom">
-          <div class="sw-copy">
-            <div class="sw-eyebrow" id="sw-eyebrow">01 // DISCOVERY &amp; ARCHITECTURE</div>
-            <h2 class="sw-title" id="sw-title">Every Reliable System Starts With Clean Architecture</h2>
-            <p class="sw-body" id="sw-body">Translating business operations into normalized PostgreSQL schemas, TypeScript contracts, and zero-ambiguity APIs.</p>
-            <div class="sw-tags" id="sw-tags">
-              <span>PostgreSQL</span><span>36 Migrations</span><span>TypeScript 5.8</span>
+        <!-- Upper 2.39:1 Cinema Letterbox Matte & Director's Bar -->
+        <div class="sw-letterbox sw-letterbox-top">
+          <div class="sw-hud-row">
+            <div class="sw-reel-meta">
+              <span class="sw-rec-badge" id="sw-rec-badge">ACT 01 / 05</span>
+              <span class="sw-timecode" id="sw-timecode">00:00:00:00</span>
             </div>
-            <div class="sw-cta-row" id="sw-cta-row" hidden>
-              <a href="#contact" class="btn btn-primary" id="sw-cta-hire">Start a Project →</a>
-              <a href="#cyber-hub" class="btn btn-secondary" id="sw-cta-lab">Explore Cyber Lab &amp; Games ↓</a>
+
+            <div class="sw-pipeline" id="sw-pipeline" role="group" aria-label="Film Acts"></div>
+
+            <div class="sw-controls">
+              <button type="button" class="sw-ctrl-btn sw-play-btn" id="sw-play-btn" aria-pressed="false">▶ Watch Film</button>
+              <button type="button" class="sw-ctrl-btn" id="sw-audio-btn" aria-pressed="false">♪ Score: Off</button>
+              <button type="button" class="sw-ctrl-btn sw-skip-btn" id="sw-skip-btn">Skip ↓</button>
             </div>
           </div>
-
-          <div class="sw-scroll-cue" id="sw-scroll-cue" aria-hidden="true">Scroll to Fly Through Workflow ↓</div>
         </div>
 
-        <div class="sw-scrub-track" aria-hidden="true">
-          <div class="sw-scrub-fill" id="sw-scrub-fill"></div>
+        <!-- Centered Finale End-Card CTA (Visible in Act V) -->
+        <div class="sw-finale" id="sw-finale" hidden>
+          <div class="sw-finale-code" id="sw-finale-code">SYS.DEPLOY // STATUS: 200 OK · ZERO DOWNTIME</div>
+          <h2 class="sw-finale-title" id="sw-finale-title">Systems Engineered To Scale Under Pressure</h2>
+          <p class="sw-finale-sub" id="sw-finale-sub">Gerges Sabry — Full-Stack &amp; Security Architect in Cairo. Ready for your next mission-critical build.</p>
+          <div class="sw-finale-actions">
+            <a href="#contact" class="btn btn-primary" id="sw-cta-hire">Start a Mission →</a>
+            <a href="#cyber-hub" class="btn btn-secondary" id="sw-cta-lab">Enter Cyber Lab &amp; Games ↓</a>
+            <button type="button" class="sw-ctrl-btn" id="sw-replay-btn">↺ Replay Film</button>
+          </div>
+        </div>
+
+        <!-- Lower 2.39:1 Cinema Letterbox Matte & Movie Subtitles -->
+        <div class="sw-letterbox sw-letterbox-bottom">
+          <div class="sw-subtitle-wrap">
+            <div class="sw-code-beat" id="sw-code-beat">ACT I · ARCHITECTURE — SELECT * FROM core_schema ORDER BY dependency_rank;</div>
+            <p class="sw-subtitle-title" id="sw-subtitle-title">Every indestructible system begins before a single pixel is drawn — normalized schemas, zero-ambiguity APIs.</p>
+            <div class="sw-sub-meta">
+              <span class="sw-stage-chip" id="sw-stage-chip">PostgreSQL · TypeScript · System Design</span>
+              <span class="sw-scroll-cue" id="sw-scroll-cue">Scroll or press Play to fly through all 5 acts ↓</span>
+            </div>
+          </div>
+
+          <div class="sw-scrub-track" id="sw-scrub-track" role="slider" aria-label="Film timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="sw-scrub-fill" id="sw-scrub-fill"></div>
+          </div>
         </div>
       </div>
     </section>
