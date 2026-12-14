@@ -390,9 +390,9 @@
     if (dom.finaleSub) {
       dom.finaleSub.textContent = ar
         ? 'جرجس صبري — مهندس برمجيات Full-Stack وأمن سيبراني من القاهرة. جاهز لتحويل فكرتك لنظام إنتاجي متكامل.'
-        : 'Gerges Sabry — Full-Stack & Security Architect in Cairo. Ready for your next mission-critical build.';
+        : 'Gerges Sabry — Full-Stack & Security Architect in Cairo. Ready to ship your next production platform.';
     }
-    if (dom.ctaHire) dom.ctaHire.textContent = ar ? 'ابدأ مشروعك معي ←' : 'Start a Mission →';
+    if (dom.ctaHire) dom.ctaHire.textContent = ar ? 'ابدأ مشروعك معي ←' : 'Start a Project →';
     if (dom.ctaLab) dom.ctaLab.textContent = ar ? 'ادخل مختبر الأمن والألعاب ↓' : 'Enter Cyber Lab & Games ↓';
 
     var forceAct = activeActIdx >= 0 ? activeActIdx : 0;

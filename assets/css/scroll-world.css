@@ -6,8 +6,6 @@
 .scroll-world {
   position: relative;
   height: 540vh;
-  background: #02040a;
-  border-bottom: 1px solid var(--border);
 }
 
 .sw-sticky {
