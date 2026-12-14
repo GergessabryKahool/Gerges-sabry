@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/portfolio.css" />
   <link rel="stylesheet" href="assets/css/cyber.css" />
+  <link rel="stylesheet" href="assets/css/scroll-world.css" />
   <script>
     (function () {
       try {
@@ -176,6 +177,44 @@
   </nav>
 
   <main id="main-content">
+    <!-- Scroll-World Continuous Workflow Fly-Through Film -->
+    <section id="scroll-world" class="scroll-world" aria-label="Interactive Engineering Workflow Film">
+      <div class="sw-sticky">
+        <canvas id="sw-canvas" aria-hidden="true"></canvas>
+        <div class="sw-vignette" aria-hidden="true"></div>
+
+        <div class="sw-topbar">
+          <div class="sw-brand-pill">
+            <i aria-hidden="true"></i>
+            <span id="sw-brand-text">ENGINEERING WORKFLOW · SCROLL TO FLY</span>
+          </div>
+          <div class="sw-pipeline" id="sw-pipeline" role="group" aria-label="Workflow chapters"></div>
+          <button type="button" class="sw-skip-btn" id="sw-skip-btn">Skip Film ↓</button>
+        </div>
+
+        <div class="sw-bottom">
+          <div class="sw-copy">
+            <div class="sw-eyebrow" id="sw-eyebrow">01 // DISCOVERY &amp; ARCHITECTURE</div>
+            <h2 class="sw-title" id="sw-title">Every Reliable System Starts With Clean Architecture</h2>
+            <p class="sw-body" id="sw-body">Translating business operations into normalized PostgreSQL schemas, TypeScript contracts, and zero-ambiguity APIs.</p>
+            <div class="sw-tags" id="sw-tags">
+              <span>PostgreSQL</span><span>36 Migrations</span><span>TypeScript 5.8</span>
+            </div>
+            <div class="sw-cta-row" id="sw-cta-row" hidden>
+              <a href="#contact" class="btn btn-primary" id="sw-cta-hire">Start a Project →</a>
+              <a href="#cyber-hub" class="btn btn-secondary" id="sw-cta-lab">Explore Cyber Lab &amp; Games ↓</a>
+            </div>
+          </div>
+
+          <div class="sw-scroll-cue" id="sw-scroll-cue" aria-hidden="true">Scroll to Fly Through Workflow ↓</div>
+        </div>
+
+        <div class="sw-scrub-track" aria-hidden="true">
+          <div class="sw-scrub-fill" id="sw-scrub-fill"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Section -->
     <section id="home" class="hero">
       <div class="container">
@@ -1556,6 +1595,7 @@
   </aside>
 
   <script src="assets/js/portfolio.js" defer></script>
+  <script src="assets/js/scroll-world.js" defer></script>
   <script src="assets/js/cyber.js" defer></script>
   <script src="assets/js/arcade.js" defer></script>
 </body>
