@@ -177,56 +177,83 @@
   </nav>
 
   <main id="main-content">
-    <!-- Scroll-World Interactive 3D Coding Cinema Film -->
-    <section id="scroll-world" class="scroll-world" aria-label="Interactive Coding Cinema Film">
+    <!-- Scroll-World Continuous Action-Cinema Fly-Through -->
+    <section id="scroll-world" class="scroll-world" data-act="0" aria-label="Interactive Engineering Cinema">
       <div class="sw-sticky">
         <canvas id="sw-canvas" aria-hidden="true"></canvas>
-        <div class="sw-film-grain" aria-hidden="true"></div>
         <div class="sw-vignette" aria-hidden="true"></div>
 
-        <!-- Upper 2.39:1 Cinema Letterbox Matte & Director's Bar -->
-        <div class="sw-letterbox sw-letterbox-top">
-          <div class="sw-hud-row">
-            <div class="sw-reel-meta">
-              <span class="sw-rec-badge" id="sw-rec-badge">ACT 01 / 05</span>
-              <span class="sw-timecode" id="sw-timecode">00:00:00:00</span>
+        <!-- Pre-Loader Cinema Launch Curtain (Dismissed on Click, Scroll, or J/K/L) -->
+        <div class="sw-curtain" id="sw-curtain">
+          <div class="sw-curtain-inner">
+            <div class="sw-curtain-brand">GERGES<span>/BUILD</span></div>
+            <div class="sw-curtain-status" id="sw-curtain-status">SYSTEMS ONLINE · 6 SCENES · 00:00:54:00</div>
+            <div class="sw-curtain-bar" aria-hidden="true"><span></span></div>
+            <div class="sw-curtain-actions">
+              <button type="button" class="sw-btn-orange" id="sw-enter-sound">▶ ENTER WITH SOUND</button>
+              <button type="button" class="sw-btn-outline" id="sw-enter-silent">ENTER SILENT</button>
             </div>
+            <div class="sw-curtain-tip" id="sw-curtain-tip">SCROLL TO FLY · PRESS [J] [K] [L] FOR PLAYBACK CONTROL</div>
+          </div>
+        </div>
 
-            <div class="sw-pipeline" id="sw-pipeline" role="group" aria-label="Film Acts"></div>
+        <!-- Top Premiere-IDE Sequence Header -->
+        <div class="sw-top-chrome">
+          <div class="sw-brand-group">
+            <span class="sw-brand-mark" aria-hidden="true"></span>
+            <span class="sw-brand-name">GERGES/BUILD</span>
+          </div>
 
-            <div class="sw-controls">
-              <button type="button" class="sw-ctrl-btn sw-play-btn" id="sw-play-btn" aria-pressed="false">▶ Watch Film</button>
-              <button type="button" class="sw-ctrl-btn" id="sw-audio-btn" aria-pressed="false">♪ Score: Off</button>
-              <button type="button" class="sw-ctrl-btn sw-skip-btn" id="sw-skip-btn">Skip ↓</button>
+          <div class="sw-seq-meta">
+            <span class="sw-seq-file" id="sw-seq-file">SEQ_01 · GERGES_SABRY_SYSTEMS_v27.tsx</span>
+            <span class="sw-speed-pill" id="sw-speed-pill" hidden>▶▶ 1.0×</span>
+          </div>
+
+          <div class="sw-chrome-actions">
+            <button type="button" class="sw-hud-pill" id="sw-music-btn" aria-pressed="false">MUSIC</button>
+            <button type="button" class="sw-hud-pill" id="sw-sfx-btn" aria-pressed="true">SFX</button>
+            <a href="#contact" class="sw-hire-pill" id="sw-hire-btn">Hire me</a>
+            <button type="button" class="sw-hud-pill" id="sw-skip-btn">Skip ↓</button>
+          </div>
+        </div>
+
+        <!-- Top-Right Dynamic Effect / Runtime Inspector -->
+        <aside class="sw-inspector" aria-label="Runtime Inspector">
+          <div class="sw-inspector-head">
+            <span id="sw-insp-label">RUNTIME INSPECTOR</span>
+            <span class="sw-insp-sc" id="sw-insp-sc">SC_00_COLD_OPEN</span>
+          </div>
+          <div class="sw-inspector-rows" id="sw-insp-rows"></div>
+        </aside>
+
+        <!-- Left-Aligned Borderless Action-Cinema Scene Copy -->
+        <div class="sw-action-stage">
+          <div class="sw-action-copy" id="sw-action-copy">
+            <div class="sw-sc-tag" id="sw-sc-tag">SC 00 · COLD OPEN · 03:00 AM</div>
+            <div class="sw-action-title" id="sw-action-title">
+              <span>GERGES</span>
+              <span class="is-accent">SABRY.</span>
+            </div>
+            <p class="sw-action-desc" id="sw-action-desc">I don't just write application code. I step inside the architecture and wire every layer from Postgres up.</p>
+            <div class="sw-action-chips" id="sw-action-chips"></div>
+            <div class="sw-finale-btns" id="sw-finale-btns" hidden>
+              <a href="#contact" class="sw-btn-orange" id="sw-cta-hire">Start a Project →</a>
+              <a href="#cyber-hub" class="sw-btn-outline" id="sw-cta-lab">Explore Site &amp; Lab ↓</a>
             </div>
           </div>
         </div>
 
-        <!-- Centered Finale End-Card CTA (Visible in Act V) -->
-        <div class="sw-finale" id="sw-finale" hidden>
-          <div class="sw-finale-code" id="sw-finale-code">SYS.DEPLOY // STATUS: 200 OK · ZERO DOWNTIME</div>
-          <h2 class="sw-finale-title" id="sw-finale-title">Systems Engineered To Scale Under Pressure</h2>
-          <p class="sw-finale-sub" id="sw-finale-sub">Gerges Sabry — Full-Stack &amp; Security Architect in Cairo. Ready to ship your next production platform.</p>
-          <div class="sw-finale-actions">
-            <a href="#contact" class="btn btn-primary" id="sw-cta-hire">Start a Project →</a>
-            <a href="#cyber-hub" class="btn btn-secondary" id="sw-cta-lab">Enter Cyber Lab &amp; Games ↓</a>
-            <button type="button" class="sw-ctrl-btn" id="sw-replay-btn">↺ Replay Film</button>
-          </div>
-        </div>
-
-        <!-- Lower 2.39:1 Cinema Letterbox Matte & Movie Subtitles -->
-        <div class="sw-letterbox sw-letterbox-bottom">
-          <div class="sw-subtitle-wrap">
-            <div class="sw-code-beat" id="sw-code-beat">ACT I · ARCHITECTURE — SELECT * FROM core_schema ORDER BY dependency_rank;</div>
-            <p class="sw-subtitle-title" id="sw-subtitle-title">Every indestructible system begins before a single pixel is drawn — normalized schemas, zero-ambiguity APIs.</p>
-            <div class="sw-sub-meta">
-              <span class="sw-stage-chip" id="sw-stage-chip">PostgreSQL · TypeScript · System Design</span>
-              <span class="sw-scroll-cue" id="sw-scroll-cue">Scroll or press Play to fly through all 5 acts ↓</span>
-            </div>
+        <!-- Bottom NLE Multi-Track Timeline Scrubber & A1 Waveform -->
+        <div class="sw-timeline-dock">
+          <div class="sw-timecode-box">
+            <span class="sw-tc-value" id="sw-timecode">00:00:00:00</span>
+            <button type="button" class="sw-mini-play" id="sw-play-btn" aria-pressed="false" aria-label="Play or Pause Film">▶</button>
           </div>
 
-          <div class="sw-scrub-track" id="sw-scrub-track" role="slider" aria-label="Film timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-            <div class="sw-scrub-fill" id="sw-scrub-fill"></div>
+          <div class="sw-tracks-wrap" id="sw-tracks-wrap" role="slider" aria-label="Cinema timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="sw-clip-tracks" id="sw-pipeline"></div>
+            <canvas class="sw-wave-canvas" id="sw-wave-canvas" aria-hidden="true"></canvas>
+            <div class="sw-playhead" id="sw-playhead" aria-hidden="true"></div>
           </div>
         </div>
       </div>
