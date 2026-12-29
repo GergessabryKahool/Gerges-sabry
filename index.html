@@ -177,85 +177,72 @@
   </nav>
 
   <main id="main-content">
-    <!-- Scroll-World Continuous Action-Cinema Fly-Through -->
-    <section id="scroll-world" class="scroll-world" data-act="0" aria-label="Interactive Engineering Cinema">
-      <div class="sw-sticky">
-        <canvas id="sw-canvas" aria-hidden="true"></canvas>
-        <div class="sw-vignette" aria-hidden="true"></div>
+    <!-- Self-Playing Interactive 3D Architecture & Global Cyber Showreel -->
+    <section id="scroll-world" class="scroll-world" data-stage="0" aria-label="Interactive 3D System Architecture Showreel">
+      <div class="sw-theater">
+        <canvas id="sw-canvas" aria-label="Interactive 3D particle architecture — drag to rotate"></canvas>
+        <div class="sw-scrim" aria-hidden="true"></div>
 
-        <!-- Pre-Loader Cinema Launch Curtain (Dismissed on Click, Scroll, or J/K/L) -->
-        <div class="sw-curtain" id="sw-curtain">
-          <div class="sw-curtain-inner">
-            <div class="sw-curtain-brand">GERGES<span>/BUILD</span></div>
-            <div class="sw-curtain-status" id="sw-curtain-status">SYSTEMS ONLINE · 6 SCENES · 00:00:54:00</div>
-            <div class="sw-curtain-bar" aria-hidden="true"><span></span></div>
-            <div class="sw-curtain-actions">
-              <button type="button" class="sw-btn-orange" id="sw-enter-film">▶ WATCH FILM</button>
-              <button type="button" class="sw-btn-outline" id="sw-enter-silent">SKIP TO SITE ↓</button>
-            </div>
-            <div class="sw-curtain-tip" id="sw-curtain-tip">SCROLL TO FLY · PRESS [J] [K] [L] FOR PLAYBACK CONTROL</div>
+        <!-- Top Live Controls Bar -->
+        <div class="sw-topbar">
+          <div class="sw-live-pill">
+            <span class="sw-live-indicator" aria-hidden="true"></span>
+            <span id="sw-live-label">LIVE 3D SYSTEM REEL · DRAG STAGE TO ROTATE 360°</span>
+          </div>
+
+          <div class="sw-top-controls">
+            <button type="button" class="sw-ctrl-pill" id="sw-play-btn" aria-pressed="true">❚❚ Auto-Play</button>
+            <button type="button" class="sw-ctrl-pill" id="sw-audio-btn" aria-pressed="false">♪ Sound: Off</button>
+            <a href="#home" class="sw-ctrl-pill sw-down-link" id="sw-skip-btn">Portfolio ↓</a>
           </div>
         </div>
 
-        <!-- Top Premiere-IDE Sequence Header -->
-        <div class="sw-top-chrome">
-          <div class="sw-brand-group">
-            <span class="sw-brand-mark" aria-hidden="true"></span>
-            <span class="sw-brand-name">GERGES/BUILD</span>
-          </div>
-
-          <div class="sw-seq-meta">
-            <span class="sw-seq-file" id="sw-seq-file">SEQ_01 · GERGES_SABRY_SYSTEMS_v27.tsx</span>
-            <span class="sw-speed-pill" id="sw-speed-pill" hidden>▶▶ 1.0×</span>
-          </div>
-
-          <div class="sw-chrome-actions">
-            <button type="button" class="sw-hud-pill" id="sw-music-btn" aria-pressed="false">MUSIC</button>
-            <button type="button" class="sw-hud-pill" id="sw-sfx-btn" aria-pressed="false">SFX</button>
-            <a href="#contact" class="sw-hire-pill" id="sw-hire-btn">Hire me</a>
-            <button type="button" class="sw-hud-pill" id="sw-skip-btn">Skip ↓</button>
-          </div>
-        </div>
-
-        <!-- Top-Right Dynamic Effect / Runtime Inspector -->
-        <aside class="sw-inspector" aria-label="Runtime Inspector">
-          <div class="sw-inspector-head">
-            <span id="sw-insp-label">RUNTIME INSPECTOR</span>
-            <span class="sw-insp-sc" id="sw-insp-sc">SC_00_COLD_OPEN</span>
-          </div>
-          <div class="sw-inspector-rows" id="sw-insp-rows"></div>
-        </aside>
-
-        <!-- Left-Aligned Borderless Action-Cinema Scene Copy -->
-        <div class="sw-action-stage">
-          <div class="sw-action-copy" id="sw-action-copy">
-            <div class="sw-sc-tag" id="sw-sc-tag">SC 00 · COLD OPEN · 03:00 AM</div>
-            <div class="sw-action-title" id="sw-action-title">
-              <span>GERGES</span>
-              <span class="is-accent">SABRY.</span>
+        <!-- Center Split: Left Dynamic Narrative + Interactive Triggers | Right 3D Core & Live Feed -->
+        <div class="sw-main-grid">
+          <div class="sw-narrative">
+            <div class="sw-chapter-badge" id="sw-chapter-badge">01 / 05 · CAIRO TO GLOBAL EDGE</div>
+            <div class="sw-headline" id="sw-headline">
+              <span>From Raw Code</span>
+              <span class="sw-accent-line">To Global Production.</span>
             </div>
-            <p class="sw-action-desc" id="sw-action-desc">I don't just write application code. I step inside the architecture and wire every layer from Postgres up.</p>
-            <div class="sw-action-chips" id="sw-action-chips"></div>
-            <div class="sw-finale-btns" id="sw-finale-btns" hidden>
-              <a href="#contact" class="sw-btn-orange" id="sw-cta-hire">Start a Project →</a>
-              <a href="#cyber-hub" class="sw-btn-outline" id="sw-cta-lab">Explore Site &amp; Lab ↓</a>
+            <p class="sw-summary" id="sw-summary">
+              Real-time Next.js, TypeScript, and PostgreSQL architectures engineered in Cairo and deployed across low-latency global edge nodes.
+            </p>
+
+            <!-- Interactive Stress-Test Toys (Visitors can trigger live 3D events) -->
+            <div class="sw-interactive-row">
+              <button type="button" class="sw-btn-primary" id="sw-attack-btn">⚡ Simulate Cyber Attack</button>
+              <button type="button" class="sw-btn-secondary" id="sw-surge-btn">🚀 10× Traffic Surge</button>
+              <a href="#contact" class="sw-btn-ghost" id="sw-hire-cta">Start a Project →</a>
             </div>
           </div>
+
+          <!-- Live Telemetry & Event Stream Overlay -->
+          <aside class="sw-telemetry" aria-label="Live System Telemetry">
+            <div class="sw-tele-header">
+              <span id="sw-tele-title">LIVE TELEMETRY</span>
+              <span class="sw-tele-mode" id="sw-tele-mode">NOMINAL · 60 FPS</span>
+            </div>
+            <div class="sw-tele-metrics">
+              <div class="sw-tele-stat">
+                <span id="sw-lbl-rps">Throughput</span>
+                <strong id="sw-val-rps">14,280 req/s</strong>
+              </div>
+              <div class="sw-tele-stat">
+                <span id="sw-lbl-lat">Query p99</span>
+                <strong id="sw-val-lat">0.4 ms</strong>
+              </div>
+              <div class="sw-tele-stat">
+                <span id="sw-lbl-sec">Threats Blocked</span>
+                <strong id="sw-val-sec">1,492</strong>
+              </div>
+            </div>
+            <div class="sw-tele-logs" id="sw-tele-logs" aria-live="polite"></div>
+          </aside>
         </div>
 
-        <!-- Bottom NLE Multi-Track Timeline Scrubber & A1 Waveform -->
-        <div class="sw-timeline-dock">
-          <div class="sw-timecode-box">
-            <span class="sw-tc-value" id="sw-timecode">00:00:00:00</span>
-            <button type="button" class="sw-mini-play" id="sw-play-btn" aria-pressed="false" aria-label="Play or Pause Film">▶</button>
-          </div>
-
-          <div class="sw-tracks-wrap" id="sw-tracks-wrap" role="slider" aria-label="Cinema timeline scrubber" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-            <div class="sw-clip-tracks" id="sw-pipeline"></div>
-            <canvas class="sw-wave-canvas" id="sw-wave-canvas" aria-hidden="true"></canvas>
-            <div class="sw-playhead" id="sw-playhead" aria-hidden="true"></div>
-          </div>
-        </div>
+        <!-- Bottom 5-Chapter Auto-Advancing Story Progress Rail -->
+        <div class="sw-story-rail" id="sw-story-rail" role="tablist" aria-label="3D Architecture Chapters"></div>
       </div>
     </section>
 

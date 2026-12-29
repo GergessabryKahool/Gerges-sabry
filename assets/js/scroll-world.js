@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Scroll-World Action-Cinema Engine (GERGES/BUILD)
-   6 Seamless Portal-Dive Action Scenes · 60 FPS Parallax + Live VFX Overlays
-   Multi-Track NLE Timeline + A1 Waveform · Web Audio Synth & Portal SFX
-   J / K / L Keyboard Transport · Full Bilingual EN/AR (RTL/LTR)
+   Self-Playing Interactive 3D Architecture & Global Cyber Showreel
+   2,000 Additive 3D Particles · 5 Morphing Sculptures (Cairo Globe, Code Helix,
+   ACID Torus Reactor, 3-Tier App Stack, Geodesic Cyber Dome)
+   Instant 0ms Auto-Play · 360° Drag Orbit · Live Cyber Attack & Surge Toys
+   100% Muted by Default · Full Bilingual EN/AR (RTL/LTR)
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,369 +15,140 @@
   if (!ctx) return;
 
   var dom = {
-    curtain: document.getElementById('sw-curtain'),
-    curtainStatus: document.getElementById('sw-curtain-status'),
-    curtainTip: document.getElementById('sw-curtain-tip'),
-    enterFilm: document.getElementById('sw-enter-film'),
-    enterSilent: document.getElementById('sw-enter-silent'),
-    seqFile: document.getElementById('sw-seq-file'),
-    speedPill: document.getElementById('sw-speed-pill'),
-    musicBtn: document.getElementById('sw-music-btn'),
-    sfxBtn: document.getElementById('sw-sfx-btn'),
-    hireBtn: document.getElementById('sw-hire-btn'),
-    skipBtn: document.getElementById('sw-skip-btn'),
-    inspLabel: document.getElementById('sw-insp-label'),
-    inspSc: document.getElementById('sw-insp-sc'),
-    inspRows: document.getElementById('sw-insp-rows'),
-    scTag: document.getElementById('sw-sc-tag'),
-    actionTitle: document.getElementById('sw-action-title'),
-    actionDesc: document.getElementById('sw-action-desc'),
-    actionChips: document.getElementById('sw-action-chips'),
-    finaleBtns: document.getElementById('sw-finale-btns'),
-    ctaHire: document.getElementById('sw-cta-hire'),
-    ctaLab: document.getElementById('sw-cta-lab'),
-    timecode: document.getElementById('sw-timecode'),
+    liveLabel: document.getElementById('sw-live-label'),
     playBtn: document.getElementById('sw-play-btn'),
-    tracksWrap: document.getElementById('sw-tracks-wrap'),
-    pipeline: document.getElementById('sw-pipeline'),
-    waveCanvas: document.getElementById('sw-wave-canvas'),
-    playhead: document.getElementById('sw-playhead')
+    audioBtn: document.getElementById('sw-audio-btn'),
+    skipBtn: document.getElementById('sw-skip-btn'),
+    chapterBadge: document.getElementById('sw-chapter-badge'),
+    headline: document.getElementById('sw-headline'),
+    summary: document.getElementById('sw-summary'),
+    attackBtn: document.getElementById('sw-attack-btn'),
+    surgeBtn: document.getElementById('sw-surge-btn'),
+    hireCta: document.getElementById('sw-hire-cta'),
+    teleTitle: document.getElementById('sw-tele-title'),
+    teleMode: document.getElementById('sw-tele-mode'),
+    lblRps: document.getElementById('sw-lbl-rps'),
+    valRps: document.getElementById('sw-val-rps'),
+    lblLat: document.getElementById('sw-lbl-lat'),
+    valLat: document.getElementById('sw-val-lat'),
+    lblSec: document.getElementById('sw-lbl-sec'),
+    valSec: document.getElementById('sw-val-sec'),
+    teleLogs: document.getElementById('sw-tele-logs'),
+    storyRail: document.getElementById('sw-story-rail')
   };
 
-  var SCENES = [
+  var STAGES = [
     {
-      imgSrc: 'assets/img/cinema/sc00.jpg',
-      focalX: 0.61,
-      focalY: 0.49,
-      accent: '#f97316',
-      seamStyle: 'screen-tunnel',
-      seamColor: 'rgba(56, 189, 248, 0.92)',
-      clipEn: '00 COLD OPEN',
-      clipAr: '00 البداية',
-      inspCode: 'SC_00_COLD_OPEN',
-      tagEn: 'SC 00 · COLD OPEN · CAIRO 03:00 AM',
-      tagAr: 'مشهد 00 · البداية · القاهرة 3:00 ص',
-      titleEn: ['GERGES', 'SABRY.'],
-      titleAr: ['جرجس', 'صبري.'],
-      descEn: "I don't just write application code. I step inside the architecture and wire every layer from PostgreSQL up.",
-      descAr: 'أنا مش مجرد بكتب كود عادي — أنا بدخل جوّه معمارية النظام وأربط كل طبقة من PostgreSQL لحد الواجهة.',
-      chipsEn: ['Full-Stack Architect', 'Cairo · Remote', 'v27.ts'],
-      chipsAr: ['مهندس Full-Stack', 'القاهرة · عن بُعد', 'v27.ts'],
-      statsEn: [
-        ['Location', 'Cairo 03:00 AM'],
-        ['Stack', 'Next.js 15 / PG'],
-        ['Portal Gain', '1.42x'],
-        ['Status', 'SYSTEM ONLINE']
-      ],
-      statsAr: [
-        ['الموقع', 'القاهرة 3:00 ص'],
-        ['التقنيات', 'Next.js 15 / PG'],
-        ['البوابة', '1.42x'],
-        ['الحالة', 'جاهز للتشغيل']
-      ]
-    },
-    {
-      imgSrc: 'assets/img/cinema/sc01.jpg',
-      focalX: 0.50,
-      focalY: 0.50,
-      accent: '#06b6d4',
-      seamStyle: 'vortex',
-      seamColor: 'rgba(6, 182, 212, 0.9)',
-      clipEn: '01 INGEST',
-      clipAr: '01 البيانات',
-      inspCode: 'SC_01_DATA_INGEST',
-      tagEn: 'SC 01 · DATA INGEST · HANGAR NODE',
-      tagAr: 'مشهد 01 · تدفق البيانات · الخوادم',
-      titleEn: ['CHAOS', 'STRUCTURED.'],
-      titleAr: ['الفوضى', 'تتحول لنظام.'],
-      descEn: 'Raw workflows, fragmented spreadsheets, and legacy tables pulled into a strict normalized TypeScript & PostgreSQL pipeline.',
-      descAr: 'بيانات مبعثرة وعمليات معقدة بتتسحب لحظياً جوه جداول PostgreSQL منظمة وعقود TypeScript صارمة.',
-      chipsEn: ['36 Migrations', '0 Dropped Rows', 'Strict Schema'],
-      chipsAr: ['36 Migration', 'صفر أخطاء', 'Schema محكمة'],
-      statsEn: [
-        ['Schemas', '36 Normalized'],
-        ['Payloads', '12,482 Events'],
-        ['Drop Rate', '0.00%'],
-        ['Type Safety', '100% Zod/TS']
-      ],
-      statsAr: [
-        ['الجداول', '36 Migration'],
-        ['الأحداث', '12,482 طلب'],
-        ['نسبة الفقد', '0.00%'],
-        ['أمان الأنواع', '100% Strict TS']
-      ]
-    },
-    {
-      imgSrc: 'assets/img/cinema/sc02.jpg',
-      focalX: 0.50,
-      focalY: 0.52,
-      accent: '#f43f5e',
-      seamStyle: 'laser',
-      seamColor: 'rgba(249, 115, 22, 0.96)',
-      clipEn: '02 COMPILE',
-      clipAr: '02 البناء',
-      inspCode: 'SC_02_THE_COMPILE',
-      tagEn: 'SC 02 · REFACTOR & COMPILE · 1.4ms',
-      tagAr: 'مشهد 02 · تسريع الكود · 1.4ms',
-      titleEn: ['EVERY LINE', 'EARNS IT.'],
-      titleAr: ['كل سطر كود', 'محسوب بدقة.'],
-      descEn: 'Slicing through race conditions, N+1 queries, and dead weight at highway speed until zero bottlenecks survive.',
-      descAr: 'تقطيع الاختناقات، استعلامات N+1، وتعطيل الأقفال بأقصى سرعة حتى يصبح التنفيذ فائق السلاسة.',
-      chipsEn: ['0 N+1 Queries', '0.4ms p99', 'Edge Ready'],
-      chipsAr: ['صفر N+1', 'سرعة 0.4ms', 'جاهز للإنتاج'],
-      statsEn: [
-        ['Query p99', '0.4 ms'],
-        ['Deadlocks', '0 Active'],
-        ['Bundle', '-64% Split'],
-        ['Lint Score', '0 Errors']
-      ],
-      statsAr: [
-        ['زمن الاستعلام', '0.4 ms'],
-        ['التعارضات', '0 تعارض'],
-        ['حجم الباندل', '-64% أخف'],
-        ['الجودة', 'صفر أخطاء']
-      ]
-    },
-    {
-      imgSrc: 'assets/img/cinema/sc03.jpg',
-      focalX: 0.50,
-      focalY: 0.50,
-      accent: '#eab308',
-      seamStyle: 'iris',
-      seamColor: 'rgba(250, 204, 21, 0.95)',
-      clipEn: '03 ACID VAULT',
-      clipAr: '03 النواة',
-      inspCode: 'SC_03_ACID_CORE',
-      tagEn: 'SC 03 · ACID VAULT · SERIALIZABLE',
-      tagAr: 'مشهد 03 · قلب البيانات · ACID Core',
-      titleEn: ['BUILT FOR', 'HIGH STAKES.'],
-      titleAr: ['مصمم لتحمل', 'أقصى ضغط.'],
-      descEn: 'Multi-branch ERP & POS ledgers locked inside atomic ACID transactions with real-time Redis caching and clean audits.',
-      descAr: 'أنظمة محاسبة ونقاط بيع متعددة الفروع محمية بمعاملات ACID ذرية وكاش Redis فوري وسجل تدقيق كامل.',
-      chipsEn: ['14,280 TX/sec', 'Multi-Branch POS', 'DR == CR'],
-      chipsAr: ['14,280 عملية/ث', 'تعدد فروع', 'توازن محاسبي'],
-      statsEn: [
-        ['Isolation', 'SERIALIZABLE'],
-        ['Throughput', '14,280 tx/s'],
-        ['Cache Layer', 'Redis 0.3ms'],
-        ['Ledger Sync', 'LOCKED']
-      ],
-      statsAr: [
-        ['العزل', 'SERIALIZABLE'],
-        ['الأداء', '14,280 عملية/ث'],
-        ['الكاش', 'Redis 0.3ms'],
-        ['توازن الدفاتر', 'متطابق']
-      ]
-    },
-    {
-      imgSrc: 'assets/img/cinema/sc04.jpg',
-      focalX: 0.50,
-      focalY: 0.47,
       accent: '#38bdf8',
-      seamStyle: 'blast',
-      seamColor: 'rgba(251, 146, 60, 0.95)',
-      clipEn: '04 DEFENSE',
-      clipAr: '04 الحماية',
-      inspCode: 'SC_04_ZERO_TRUST',
-      tagEn: 'SC 04 · FIREWALL & E2E VERIFICATION',
-      tagAr: 'مشهد 04 · الدفاع السيبراني والاختبار',
-      titleEn: ['TESTED', 'UNDER FIRE.'],
-      titleAr: ['مختبر', 'تحت الهجوم.'],
-      descEn: 'Hardened RBAC policies, rate-limiters, and automated Playwright E2E barriers deflecting SQLi, XSS, and brute force.',
-      descAr: 'صلاحيات RBAC محكمة، حماية من الاختراق، واختبارات Playwright آلية تصد هجمات SQLi و XSS بلا ثغرات.',
-      chipsEn: ['RBAC + JWT', '148/148 E2E Pass', 'CSP Strict'],
-      chipsAr: ['حماية RBAC/JWT', '148/148 اختبار', 'صفر ثغرات'],
-      statsEn: [
-        ['SQLi / XSS', '403 BLOCKED'],
-        ['E2E Suite', '148 / 148'],
-        ['Auth Model', 'Zero-Trust'],
-        ['Headset', 'Focus Locked']
-      ],
-      statsAr: [
-        ['محاولات SQLi/XSS', 'تم الصد 403'],
-        ['اختبارات E2E', '148 / 148 ناجح'],
-        ['نموذج الأمن', 'Zero-Trust'],
-        ['التركيز', 'مفعل']
-      ]
+      tabEn: '01 GLOBAL EDGE',
+      tabAr: '01 شبكة عالمية',
+      badgeEn: '01 / 05 · CAIRO TO GLOBAL EDGE',
+      badgeAr: '01 / 05 · من القاهرة إلى العالم',
+      titleEn: ['From Raw Code', 'To Global Production.'],
+      titleAr: ['من أول سطر كود', 'لإنتاج عالمي حي.'],
+      descEn: 'High-speed Next.js, TypeScript, and PostgreSQL platforms engineered in Cairo and serving global users with sub-millisecond precision.',
+      descAr: 'منصات Next.js و TypeScript و PostgreSQL مبنية في القاهرة وتخدم المستخدمين عالمياً بسرعة واستقرار فائق.',
+      logEn: '[EDGE] Cairo -> Frankfurt & NYC fiber routes active (99.98% SLA)',
+      logAr: '[شبكة] مسارات القاهرة -> أوروبا وأمريكا والخليج متصلة (99.98%)'
     },
     {
-      imgSrc: 'assets/img/cinema/sc05.jpg',
-      focalX: 0.50,
-      focalY: 0.48,
+      accent: '#a78bfa',
+      tabEn: '02 CODE HELIX',
+      tabAr: '02 هندسة الكود',
+      badgeEn: '02 / 05 · STRICT TYPESCRIPT ARCHITECTURE',
+      badgeAr: '02 / 05 · معمارية برمجية صارمة',
+      titleEn: ['Clean Contracts.', 'Zero Ambiguity.'],
+      titleAr: ['كود نظيف.', 'بدون أي عشوائية.'],
+      descEn: 'End-to-end type safety with TypeScript 5.8, Zod validation schemas, and modular domain boundaries built to stay maintainable.',
+      descAr: 'أمان كامل للأنواع عبر TypeScript 5.8 و Zod مع تقسيم معماري منظم يضمن سهولة التوسع والصيانة.',
+      logEn: '[AST] Type-checked 94 API endpoints & Zod contracts · 0 errors',
+      logAr: '[بناء] فحص 94 نقطة API وعقود البيانات بنجاح · صفر أخطاء'
+    },
+    {
+      accent: '#f59e0b',
+      tabEn: '03 ACID REACTOR',
+      tabAr: '03 محرك البيانات',
+      badgeEn: '03 / 05 · POSTGRESQL & REDIS CORE',
+      badgeAr: '03 / 05 · نواة PostgreSQL و Redis',
+      titleEn: ['Atomic Ledgers.', 'Built For Load.'],
+      titleAr: ['معاملات ذرية.', 'ثبات تحت الضغط.'],
+      descEn: 'Double-entry financial engines and multi-branch inventory transactions locked inside serializable PostgreSQL schemas.',
+      descAr: 'محركات مالية مزدوجة القيد ومخازن متعددة الفروع محمية داخل معاملات PostgreSQL الذرية بدون تعارض.',
+      logEn: '[ACID] Committed batch #8492 · DR == CR verified in 0.4ms',
+      logAr: '[قاعدة البيانات] تأكيد دفعة المعاملات #8492 · توازن محاسبي في 0.4ms'
+    },
+    {
       accent: '#34d399',
-      seamStyle: 'curtain-flare',
-      seamColor: 'rgba(255, 255, 255, 0.96)',
-      clipEn: '05 PREMIERE',
-      clipAr: '05 الإطلاق',
-      inspCode: 'SC_05_PRODUCTION',
-      tagEn: 'SC 05 · PRODUCTION PREMIERE · 200 OK',
-      tagAr: 'مشهد 05 · العرض النهائي · 200 OK',
-      titleEn: ['SHIPPED', 'TO SCALE.'],
-      titleAr: ['جاهز للانطلاق', 'على الإنتاج.'],
-      descEn: 'Zero-downtime deployment live from Cairo to global edge — and that was just the trailer. Explore my live labs & work below.',
-      descAr: 'نشر مستقر بلا توقف من القاهرة للعالم — ده كان التريلر فقط. استكشف المعمل، الألعاب، وأعمالي بالأسفل.',
-      chipsEn: ['99.98% Uptime', 'Live Cyber Lab', 'Hire Open'],
-      chipsAr: ['استقرار 99.98%', 'مختبر سيبراني', 'متاح للمشاريع'],
-      statsEn: [
-        ['Deploy', 'ZERO DOWNTIME'],
-        ['Uptime SLA', '99.98%'],
-        ['Origin', 'CAIRO -> EDGE'],
-        ['Next Act', 'YOUR PROJECT']
-      ],
-      statsAr: [
-        ['النشر', 'بدون توقف'],
-        ['الاستقرار', '99.98%'],
-        ['المصدر', 'القاهرة -> العالم'],
-        ['التالي', 'مشروعك القادم']
-      ]
+      tabEn: '04 APP STACK',
+      tabAr: '04 طبقات النظام',
+      badgeEn: '04 / 05 · FULL-STACK BILINGUAL ERP & POS',
+      badgeAr: '04 / 05 · أنظمة ERP وواجهات ثنائية اللغة',
+      titleEn: ['Database To UI.', 'Synced Live.'],
+      titleAr: ['من الداتابيز للواجهة.', 'تناغم لحظي.'],
+      descEn: 'Three synchronized layers — PostgreSQL storage, hardened REST APIs, and responsive React 19 interfaces in Arabic RTL & English LTR.',
+      descAr: 'ثلاث طبقات متزامنة — قواعد PostgreSQL، واجهات API محمية، وتجربة مستخدم React 19 بالعربية والإنجليزية.',
+      logEn: '[UI] Hydrated RTL/LTR POS workspace across 12 live branches',
+      logAr: '[واجهات] مزامنة لوحة نقاط البيع عربي/إنجليزي عبر 12 فرعاً'
+    },
+    {
+      accent: '#f43f5e',
+      tabEn: '05 CYBER DOME',
+      tabAr: '05 الدرع الأمني',
+      badgeEn: '05 / 05 · ZERO-TRUST SECURITY & QA',
+      badgeAr: '05 / 05 · حماية سيبرانية واختبار آلي',
+      titleEn: ['Hardened Shield.', 'Tested Under Fire.'],
+      titleAr: ['درع سيبراني.', 'مُختبر ضد الاختراق.'],
+      descEn: 'Role-based access control, JWT rotation, rate limiting, and 148 automated Playwright E2E checks blocking exploits before deploy.',
+      descAr: 'صلاحيات RBAC دقيقة، حماية من الهجمات، و148 اختبار Playwright آلي يصد الثغرات قبل الوصول للإنتاج.',
+      logEn: '[WAF] Zero-Trust shield active · 148/148 Playwright suite green',
+      logAr: '[حماية] تفعيل درع Zero-Trust · نجاح 148/148 اختبار آلي'
     }
   ];
 
+  var STAGE_DURATION = 5.8; // seconds per auto-playing chapter
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var images = [];
-  var loadedCount = 0;
+  var PARTICLE_COUNT = window.innerWidth < 760 ? 1150 : 1900;
 
   var width = 0;
   var height = 0;
   var dpr = 1;
+  var isVisible = true;
 
-  var targetProgress = 0;
-  var smoothProgress = 0;
-  var lastProgress = 0;
-  var autoPlaying = false;
-  var filmTime = 0;
-  var lastRaf = performance.now();
-  var activeIdx = -1;
-  var pointerX = 0;
-  var pointerY = 0;
-  var smoothPX = 0;
-  var smoothPY = 0;
-  var curtainDismissed = false;
+  var autoPlay = !reducedMotion;
+  var stageIndex = 0;
+  var stageTimer = 0;
+  var clock = 0;
+  var lastTick = performance.now();
 
-  // Ambient dust / speed-line particles
-  var EMBERS = [];
-  for (var e = 0; e < 72; e++) {
-    EMBERS.push({
-      angle: (e / 72) * Math.PI * 2,
-      rad: 0.08 + Math.random() * 0.85,
-      speed: 0.28 + Math.random() * 0.72,
-      size: 1 + Math.random() * 2.2,
-      phase: Math.random()
-    });
-  }
+  // Interactive 3D camera rotation (pre-aimed straight at Cairo on Globe!)
+  var rotY = -0.56;
+  var rotX = 0.24;
+  var velY = 0;
+  var velX = 0;
+  var dragging = false;
+  var lastDragX = 0;
+  var lastDragY = 0;
+  var hoverX = -9999;
+  var hoverY = -9999;
 
-  // Audio Engine (Music drone + Scene-crossing Portal Whoosh SFX)
-  var audio = {
+  // Interactive Stress-Test State
+  var surgeTimer = 0;
+  var shakeMag = 0;
+  var blockedCount = 1492;
+  var baseRps = 14280;
+  var missiles = [];
+  var explosions = [];
+  var logItems = [];
+
+  // Optional Web Audio (100% OFF by default — never auto-starts!)
+  var sound = {
+    enabled: false,
     ctx: null,
-    musicGain: null,
-    sfxGain: null,
-    filter: null,
-    oscLow: null,
-    oscMid: null,
-    musicOn: false,
-    sfxOn: false,
-    lastScene: 0
+    master: null,
+    osc1: null,
+    osc2: null,
+    filter: null
   };
-  var CHORDS = [
-    [65.41, 130.81],
-    [73.42, 146.83],
-    [82.41, 164.81],
-    [69.3, 138.59],
-    [61.74, 123.47],
-    [65.41, 196.0]
-  ];
-
-  function ensureAudio() {
-    if (audio.ctx) {
-      if (audio.ctx.state === 'suspended') audio.ctx.resume();
-      return true;
-    }
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      var ac = new AC();
-      var filter = ac.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.value = 460;
-
-      var musicGain = ac.createGain();
-      musicGain.gain.value = 0.0001;
-
-      var sfxGain = ac.createGain();
-      sfxGain.gain.value = 0.22;
-
-      var oLow = ac.createOscillator();
-      oLow.type = 'sawtooth';
-      oLow.frequency.value = CHORDS[0][0];
-
-      var oMid = ac.createOscillator();
-      oMid.type = 'triangle';
-      oMid.frequency.value = CHORDS[0][1];
-
-      oLow.connect(filter);
-      oMid.connect(filter);
-      filter.connect(musicGain);
-      musicGain.connect(ac.destination);
-      sfxGain.connect(ac.destination);
-
-      oLow.start();
-      oMid.start();
-
-      audio.ctx = ac;
-      audio.musicGain = musicGain;
-      audio.sfxGain = sfxGain;
-      audio.filter = filter;
-      audio.oscLow = oLow;
-      audio.oscMid = oMid;
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function setMusic(on) {
-    if (on && !ensureAudio()) return;
-    audio.musicOn = !!on;
-    if (audio.ctx && audio.musicGain) {
-      audio.musicGain.gain.setTargetAtTime(audio.musicOn ? 0.13 : 0.0001, audio.ctx.currentTime, 0.25);
-    }
-    if (dom.musicBtn) dom.musicBtn.setAttribute('aria-pressed', audio.musicOn ? 'true' : 'false');
-  }
-
-  function playPortalWhoosh(sceneIdx) {
-    if (!audio.sfxOn || !audio.ctx) return;
-    try {
-      var ac = audio.ctx;
-      if (ac.state === 'suspended') return;
-      var now = ac.currentTime;
-      var osc = ac.createOscillator();
-      var gain = ac.createGain();
-      osc.type = sceneIdx === 2 || sceneIdx === 4 ? 'sawtooth' : 'sine';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.exponentialRampToValueAtTime(48, now + 0.38);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
-      osc.connect(gain);
-      gain.connect(audio.sfxGain);
-      osc.start(now);
-      osc.stop(now + 0.44);
-    } catch (err) {}
-  }
-
-  function shiftMusicHarmony(sceneIdx) {
-    if (sceneIdx === audio.lastScene) return;
-    audio.lastScene = sceneIdx;
-    playPortalWhoosh(sceneIdx);
-    if (!audio.musicOn || !audio.ctx) return;
-    var ch = CHORDS[sceneIdx] || CHORDS[0];
-    var now = audio.ctx.currentTime;
-    audio.oscLow.frequency.setTargetAtTime(ch[0], now, 0.35);
-    audio.oscMid.frequency.setTargetAtTime(ch[1], now, 0.35);
-    audio.filter.frequency.cancelScheduledValues(now);
-    audio.filter.frequency.setValueAtTime(980, now);
-    audio.filter.frequency.exponentialRampToValueAtTime(sceneIdx === 4 ? 720 : 420, now + 0.75);
-  }
 
   function isAr() {
     return document.documentElement.lang === 'ar';
@@ -390,571 +162,896 @@
     return a + (b - a) * t;
   }
 
-  function dismissCurtain() {
-    if (curtainDismissed || !dom.curtain) return;
-    curtainDismissed = true;
-    dom.curtain.classList.add('is-dismissed');
+  // Pre-render glowing bokeh sprites once for ultra-fast 60 FPS additive drawing
+  var SPRITES = {};
+  function makeSprite(r, g, b) {
+    var sc = document.createElement('canvas');
+    sc.width = 32;
+    sc.height = 32;
+    var sctx = sc.getContext('2d');
+    var grad = sctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.28, 'rgba(' + r + ',' + g + ',' + b + ', 0.88)');
+    grad.addColorStop(0.65, 'rgba(' + r + ',' + g + ',' + b + ', 0.22)');
+    grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ', 0)');
+    sctx.fillStyle = grad;
+    sctx.fillRect(0, 0, 32, 32);
+    return sc;
   }
+  SPRITES.cyan = makeSprite(56, 189, 248);
+  SPRITES.gold = makeSprite(250, 204, 21);
+  SPRITES.emerald = makeSprite(52, 211, 153);
+  SPRITES.violet = makeSprite(167, 139, 250);
+  SPRITES.crimson = makeSprite(244, 63, 94);
+  SPRITES.ocean = makeSprite(30, 64, 175);
 
-  function getRunway() {
-    var top = section.offsetTop;
-    var maxDist = Math.max(1, section.offsetHeight - window.innerHeight);
-    return { top: top, maxDist: maxDist };
-  }
-
-  function setScrollProgress(p, smooth) {
-    var rw = getRunway();
-    window.scrollTo({
-      top: rw.top + rw.maxDist * clamp(p, 0, 1),
-      behavior: smooth && !reducedMotion ? 'smooth' : 'auto'
-    });
-  }
-
-  function updatePlayUI() {
-    if (dom.playBtn) {
-      dom.playBtn.setAttribute('aria-pressed', autoPlaying ? 'true' : 'false');
-      dom.playBtn.textContent = autoPlaying ? '❚❚' : '▶';
+  // Simplified recognizable continent landmass check (lat in deg -90..90, lon in deg -180..180)
+  function isContinent(lat, lon) {
+    // Africa & Egypt
+    if (lat > -35 && lat < 37 && lon > -17 && lon < 51) {
+      if (lat > 5 || lon > 8) return true;
     }
-    if (dom.speedPill) {
-      dom.speedPill.hidden = !autoPlaying;
+    // Europe
+    if (lat >= 36 && lat < 71 && lon > -10 && lon < 60) return true;
+    // Middle East & Arabian Peninsula
+    if (lat > 12 && lat < 42 && lon >= 34 && lon < 63) return true;
+    // Asia & India & Japan
+    if (lat > 8 && lat < 73 && lon >= 60 && lon < 145) return true;
+    if (lat > -10 && lat <= 22 && lon > 95 && lon < 142) return true;
+    // Australia
+    if (lat > -40 && lat < -11 && lon > 113 && lon < 154) return true;
+    // North America
+    if (lat > 15 && lat < 72 && lon > -165 && lon < -53) {
+      if (lat > 28 || (lon > -118 && lon < -77)) return true;
     }
+    // South America
+    if (lat > -55 && lat <= 13 && lon > -82 && lon < -34) return true;
+    return false;
   }
 
-  function drawCoverAt(img, focalX, focalY, zoomScale, driftX, driftY, alpha, clipPortalRadius) {
-    if (!img || !img.complete || !img.naturalWidth) return;
-
-    var iw = img.naturalWidth;
-    var ih = img.naturalHeight;
-    var baseScale = Math.max(width / iw, height / ih) * zoomScale;
-    var dw = iw * baseScale;
-    var dh = ih * baseScale;
-
-    var cx = width * focalX + driftX;
-    var cy = height * focalY + driftY;
-    var dx = cx - dw * focalX;
-    var dy = cy - dh * focalY;
-
-    ctx.save();
-    ctx.globalAlpha = clamp(alpha, 0, 1);
-
-    if (clipPortalRadius !== null && clipPortalRadius < Math.max(width, height)) {
-      ctx.beginPath();
-      ctx.arc(width * focalX, height * focalY, Math.max(4, clipPortalRadius), 0, Math.PI * 2);
-      ctx.clip();
-    }
-
-    ctx.drawImage(img, dx, dy, dw, dh);
-    ctx.restore();
+  function latLonToXYZ(latDeg, lonDeg, radius) {
+    var lat = (latDeg * Math.PI) / 180;
+    var lon = (lonDeg * Math.PI) / 180;
+    return {
+      x: radius * Math.cos(lat) * Math.sin(lon),
+      y: -radius * Math.sin(lat),
+      z: radius * Math.cos(lat) * Math.cos(lon)
+    };
   }
 
-  // Live procedural VFX per scene (never motionless!)
-  function renderSceneFX(idx, sc, localT, focalPxX, focalPxY, alpha) {
-    if (alpha <= 0.02 || reducedMotion) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
+  // Global Hub Cities connected to Cairo HQ (30.04N, 31.23E)
+  var CAIRO = { name: 'CAIRO HQ', lat: 30.04, lon: 31.23 };
+  var HUBS = [
+    { name: 'RUH', lat: 24.71, lon: 46.67 },
+    { name: 'DXB', lat: 25.20, lon: 55.27 },
+    { name: 'FRA', lat: 50.11, lon: 8.68 },
+    { name: 'LDN', lat: 51.50, lon: -0.12 },
+    { name: 'NYC', lat: 40.71, lon: -74.00 },
+    { name: 'SGP', lat: 1.35, lon: 103.82 },
+    { name: 'TYO', lat: 35.67, lon: 139.65 }
+  ];
 
-    // 1) Center vanishing-point speed embers / optical dust
-    for (var i = 0; i < EMBERS.length; i++) {
-      var em = EMBERS[i];
-      var cycle = (em.phase + filmTime * em.speed * (idx === 2 ? 1.55 : 0.72)) % 1;
-      var dist = Math.pow(cycle, 1.45) * Math.max(width, height) * 0.78;
-      var px = focalPxX + Math.cos(em.angle) * dist;
-      var py = focalPxY + Math.sin(em.angle) * dist * 0.65;
-      var tail = dist * (idx === 2 ? 0.14 : 0.06);
-      var tx = focalPxX + Math.cos(em.angle) * (dist - tail);
-      var ty = focalPxY + Math.sin(em.angle) * (dist - tail) * 0.65;
+  // Build 5 target formations for every particle
+  var particles = [];
+  var R_GLOBE = 225;
 
-      ctx.strokeStyle = i % 3 === 0 ? sc.accent : 'rgba(226, 232, 240, 0.55)';
-      ctx.lineWidth = em.size * (0.4 + cycle);
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(px, py);
-      ctx.stroke();
-    }
+  function initParticles() {
+    particles = [];
+    var goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-    // 2) Scene-specific signature FX
-    if (idx === 1) {
-      // Spinning concentric telemetry rings over Hangar vortex
-      ctx.strokeStyle = 'rgba(6, 182, 212, 0.34)';
-      ctx.lineWidth = 1.4;
-      for (var r = 0; r < 3; r++) {
-        ctx.save();
-        ctx.translate(width * 0.5, height * 0.25);
-        ctx.rotate(filmTime * (1.2 + r * 0.5) * (r % 2 ? -1 : 1));
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 56 + r * 28, 16 + r * 7, 0, 0, Math.PI * 1.45);
-        ctx.stroke();
-        ctx.restore();
+    for (var i = 0; i < PARTICLE_COUNT; i++) {
+      var frac = i / PARTICLE_COUNT;
+
+      // Formation 0: 3D Earth Globe (Fibonacci sphere mapped to real continents!)
+      var yNorm = 1 - frac * 2;
+      var radXZ = Math.sqrt(Math.max(0, 1 - yNorm * yNorm));
+      var theta = goldenAngle * i;
+      var gx = Math.cos(theta) * radXZ;
+      var gz = Math.sin(theta) * radXZ;
+      var gy = yNorm;
+      var latDeg = Math.asin(clamp(-gy, -1, 1)) * (180 / Math.PI);
+      var lonDeg = Math.atan2(gx, gz) * (180 / Math.PI);
+      var land = isContinent(latDeg, lonDeg);
+      var nearCairo = Math.hypot(latDeg - CAIRO.lat, lonDeg - CAIRO.lon) < 7.5;
+
+      var f0 = {
+        x: gx * R_GLOBE,
+        y: gy * R_GLOBE,
+        z: gz * R_GLOBE,
+        sprite: nearCairo ? 'gold' : land ? 'cyan' : 'ocean',
+        size: nearCairo ? 1.55 : land ? 1.15 : 0.62
+      };
+
+      // Formation 1: 3D Double-Strand Code Helix + Rungs
+      var hT = frac * Math.PI * 8;
+      var strand = i % 3;
+      var hY = (frac - 0.5) * 450;
+      var hRad = 135;
+      var f1;
+      if (strand < 2) {
+        var phase = strand === 0 ? 0 : Math.PI;
+        f1 = {
+          x: Math.cos(hT + phase) * hRad,
+          y: hY,
+          z: Math.sin(hT + phase) * hRad,
+          sprite: strand === 0 ? 'violet' : 'cyan',
+          size: 1.25
+        };
+      } else {
+        // Horizontal syntax rung connecting the two strands
+        var rungLerp = ((i * 17) % 100) / 100 * 2 - 1;
+        f1 = {
+          x: Math.cos(hT) * hRad * rungLerp,
+          y: hY,
+          z: Math.sin(hT) * hRad * rungLerp,
+          sprite: 'gold',
+          size: 0.9
+        };
       }
-    } else if (idx === 2) {
-      // Pulsing vertical crimson-orange Playhead Laser Beam at (0.5, 0.52)
-      var bw = 18 + Math.sin(filmTime * 8) * 6;
-      var lg = ctx.createLinearGradient(focalPxX - bw, 0, focalPxX + bw, 0);
-      lg.addColorStop(0, 'rgba(249, 115, 22, 0)');
-      lg.addColorStop(0.5, 'rgba(255, 237, 213, 0.42)');
-      lg.addColorStop(1, 'rgba(249, 115, 22, 0)');
-      ctx.fillStyle = lg;
-      ctx.fillRect(focalPxX - bw, 0, bw * 2, height);
-    } else if (idx === 3) {
-      // Slowly rotating ACID iris measurement rings around golden core
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.34)';
-      ctx.lineWidth = 1.2;
-      ctx.save();
-      ctx.translate(focalPxX, focalPxY);
-      ctx.rotate(filmTime * 0.35);
-      ctx.setLineDash([12, 16]);
-      ctx.beginPath();
-      ctx.arc(0, 0, Math.min(width, height) * 0.19, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    } else if (idx === 4) {
-      // Live sonic defense shockwaves & dual waveforms
-      var shockR = ((filmTime * 0.55) % 1) * Math.max(width, height) * 0.55;
-      ctx.strokeStyle = 'rgba(251, 146, 60, ' + (1 - shockR / (Math.max(width, height) * 0.55)) * 0.5 + ')';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(focalPxX, focalPxY, shockR, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (idx === 5 && localT > 0.52) {
-      // Radiant cinema screen flare building toward smooth #home transition
-      var flareAlpha = clamp((localT - 0.52) / 0.48, 0, 0.38);
-      var rg = ctx.createRadialGradient(focalPxX, focalPxY, 10, focalPxX, focalPxY, width * 0.58);
-      rg.addColorStop(0, 'rgba(255, 255, 255, ' + flareAlpha + ')');
-      rg.addColorStop(0.45, 'rgba(56, 189, 248, ' + (flareAlpha * 0.45) + ')');
-      rg.addColorStop(1, 'transparent');
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, width, height);
-    }
 
-    ctx.restore();
+      // Formation 2: 3D Toroidal PostgreSQL ACID Reactor + Inner Sun
+      var f2;
+      if (i < PARTICLE_COUNT * 0.2) {
+        // Dense blazing inner core
+        var cr = Math.cbrt(Math.random()) * 62;
+        f2 = {
+          x: gx * cr,
+          y: gy * cr,
+          z: gz * cr,
+          sprite: 'gold',
+          size: 1.45
+        };
+      } else {
+        var u = frac * Math.PI * 2 * 29;
+        var v = frac * Math.PI * 2;
+        var majorR = 185;
+        var minorR = 64;
+        var tr = majorR + minorR * Math.cos(u);
+        f2 = {
+          x: tr * Math.cos(v),
+          y: minorR * Math.sin(u) * 1.15,
+          z: tr * Math.sin(v),
+          sprite: i % 4 === 0 ? 'gold' : 'cyan',
+          size: 1.1
+        };
+      }
+
+      // Formation 3: 3D Exploded 3-Tier Isometric App Stack (DB / API / UI)
+      var tier = i % 3;
+      var tierY = tier === 0 ? 135 : tier === 1 ? 0 : -135;
+      var gridIdx = Math.floor(i / 3);
+      var tierTotal = Math.ceil(PARTICLE_COUNT / 3);
+      var cols = Math.round(Math.sqrt(tierTotal));
+      var gxIdx = (gridIdx % cols) / Math.max(1, cols - 1) - 0.5;
+      var gzIdx = Math.floor(gridIdx / cols) / Math.max(1, cols - 1) - 0.5;
+      var planeSpan = 310;
+      var f3 = {
+        x: gxIdx * planeSpan,
+        y: tierY + Math.sin(gxIdx * 6 + gzIdx * 6) * 8,
+        z: gzIdx * planeSpan,
+        sprite: tier === 0 ? 'gold' : tier === 1 ? 'cyan' : 'emerald',
+        size: 1.12
+      };
+
+      // Formation 4: 3D Geodesic Zero-Trust Hexagonal Cyber Dome
+      var quant = 14;
+      var qLat = Math.round(latDeg / quant) * quant * (Math.PI / 180);
+      var qLon = Math.round(lonDeg / quant) * quant * (Math.PI / 180);
+      var domeR = 232;
+      var f4 = {
+        x: domeR * Math.cos(qLat) * Math.sin(qLon) + (gx * 8),
+        y: -domeR * Math.sin(qLat) + (gy * 8),
+        z: domeR * Math.cos(qLat) * Math.cos(qLon) + (gz * 8),
+        sprite: i % 5 === 0 ? 'emerald' : i % 7 === 0 ? 'crimson' : 'cyan',
+        size: 1.18
+      };
+
+      particles.push({
+        x: f0.x * 1.4,
+        y: f0.y * 1.4,
+        z: f0.z * 1.4,
+        targets: [f0, f1, f2, f3, f4],
+        sprite: f0.sprite,
+        size: f0.size,
+        seed: Math.random() * Math.PI * 2
+      });
+    }
   }
 
-  // Seam Flash / Optical Portal Iris Light Wash right between SC i -> SC i+1
-  function renderSeamFlare(sc, nextSc, seamT, fx, fy) {
-    var intensity = Math.sin(seamT * Math.PI); // peaks cleanly at 0.50 midpoint
-    if (intensity <= 0.02) return;
+  // Optional subtle synth sound (only created when user explicitly clicks Sound button!)
+  function toggleSound() {
+    if (!sound.enabled) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!sound.ctx) {
+          var ac = new AC();
+          var filter = ac.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+          var master = ac.createGain();
+          master.gain.value = 0.0001;
 
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
+          var o1 = ac.createOscillator();
+          o1.type = 'sine';
+          o1.frequency.value = 65.41;
+          var o2 = ac.createOscillator();
+          o2.type = 'triangle';
+          o2.frequency.value = 130.81;
 
-    if (sc.seamStyle === 'laser') {
-      // Blinding vertical crimson-orange playhead beam flooding center out
-      var beamHalf = width * (0.04 + intensity * 0.55);
-      var grad = ctx.createLinearGradient(fx - beamHalf, 0, fx + beamHalf, 0);
-      grad.addColorStop(0, 'transparent');
-      grad.addColorStop(0.5, 'rgba(251, 146, 60, ' + (intensity * 0.72) + ')');
-      grad.addColorStop(1, 'transparent');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, width, height);
+          o1.connect(filter);
+          o2.connect(filter);
+          filter.connect(master);
+          master.connect(ac.destination);
+          o1.start();
+          o2.start();
+
+          sound.ctx = ac;
+          sound.master = master;
+          sound.filter = filter;
+          sound.osc1 = o1;
+          sound.osc2 = o2;
+        }
+        if (sound.ctx.state === 'suspended') sound.ctx.resume();
+        sound.master.gain.setTargetAtTime(0.09, sound.ctx.currentTime, 0.25);
+        sound.enabled = true;
+      } catch (e) {
+        sound.enabled = false;
+      }
     } else {
-      // Radial portal flash from vanishing point
-      var maxR = Math.hypot(width, height) * 0.62;
-      var rg = ctx.createRadialGradient(fx, fy, 8, fx, fy, maxR * (0.28 + intensity * 0.65));
-      rg.addColorStop(0, 'rgba(255, 255, 255, ' + (intensity * 0.65) + ')');
-      rg.addColorStop(0.35, sc.seamColor);
-      rg.addColorStop(1, 'transparent');
-      ctx.globalAlpha = intensity * 0.85;
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, width, height);
+      sound.enabled = false;
+      if (sound.ctx && sound.master) {
+        sound.master.gain.setTargetAtTime(0.0001, sound.ctx.currentTime, 0.2);
+      }
     }
-
-    ctx.restore();
+    syncTopButtons();
   }
 
-  function drawAudioWaveform(progress) {
-    var wc = dom.waveCanvas;
-    if (!wc) return;
-    var wctx = wc.getContext('2d');
-    if (!wctx) return;
-    var rect = wc.getBoundingClientRect();
-    var w = Math.max(120, Math.round(rect.width));
-    var h = 18;
-    if (wc.width !== w || wc.height !== h) {
-      wc.width = w;
-      wc.height = h;
-    }
+  function playLaserPing(freq) {
+    if (!sound.enabled || !sound.ctx) return;
+    try {
+      var now = sound.ctx.currentTime;
+      var osc = sound.ctx.createOscillator();
+      var g = sound.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq || 620, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+      g.gain.setValueAtTime(0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+      osc.connect(g);
+      g.connect(sound.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.18);
+    } catch (e) {}
+  }
 
-    wctx.clearRect(0, 0, w, h);
-    var ar = isAr();
-    var headRatio = ar ? 1 - progress : progress;
-    var barCount = Math.floor(w / 4);
-
-    for (var i = 0; i < barCount; i++) {
-      var r = i / barCount;
-      var amp = 0.25 + 0.72 * Math.abs(Math.sin(r * 38 + 0.6) * Math.cos(r * 17 + filmTime * (autoPlaying ? 2.5 : 0.25)));
-      var bh = Math.max(2, amp * (h - 2));
-      var distFromHead = Math.abs(r - headRatio);
-      wctx.fillStyle = distFromHead < 0.08 ? '#4ade80' : 'rgba(52, 211, 153, 0.36)';
-      wctx.fillRect(i * 4, (h - bh) * 0.5, 2, bh);
+  function pushTelemetryLog(htmlText, toneClass) {
+    logItems.unshift({ html: htmlText, cls: toneClass || '' });
+    if (logItems.length > 3) logItems.length = 3;
+    if (!dom.teleLogs) return;
+    dom.teleLogs.innerHTML = '';
+    for (var i = 0; i < logItems.length; i++) {
+      var row = document.createElement('div');
+      row.className = 'sw-log-line' + (logItems[i].cls ? ' ' + logItems[i].cls : '');
+      row.innerHTML = logItems[i].html;
+      dom.teleLogs.appendChild(row);
     }
   }
 
-  function syncSceneHUD(idx, progress, localT) {
-    var ar = isAr();
-    var sc = SCENES[idx];
-
-    if (dom.timecode) {
-      var totalSec = progress * 54;
-      var s = Math.floor(totalSec);
-      var f = Math.floor((totalSec - s) * 24);
-      var fmt = function (n) { return n < 10 ? '0' + n : String(n); };
-      dom.timecode.textContent = '00:00:' + fmt(s) + ':' + fmt(f);
-    }
-
-    if (dom.playhead) {
-      if (ar) dom.playhead.style.right = (progress * 100).toFixed(2) + '%';
-      else dom.playhead.style.left = (progress * 100).toFixed(2) + '%';
-    }
-
-    if (dom.tracksWrap) {
-      dom.tracksWrap.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-    }
-
-    if (dom.finaleBtns) {
-      dom.finaleBtns.hidden = !(idx === 5 && localT >= 0.35);
-    }
-
-    if (idx === activeIdx) return;
-    activeIdx = idx;
-    section.setAttribute('data-act', String(idx));
-    section.style.setProperty('--sw-accent', sc.accent);
-    shiftMusicHarmony(idx);
-
-    if (dom.scTag) dom.scTag.textContent = ar ? sc.tagAr : sc.tagEn;
-    if (dom.actionTitle) {
-      var words = ar ? sc.titleAr : sc.titleEn;
-      dom.actionTitle.innerHTML = '';
-      var s1 = document.createElement('span');
-      s1.textContent = words[0];
-      var s2 = document.createElement('span');
-      s2.className = 'is-accent';
-      s2.textContent = words[1];
-      dom.actionTitle.appendChild(s1);
-      dom.actionTitle.appendChild(s2);
-    }
-    if (dom.actionDesc) dom.actionDesc.textContent = ar ? sc.descAr : sc.descEn;
-
-    if (dom.actionChips) {
-      var chips = ar ? sc.chipsAr : sc.chipsEn;
-      dom.actionChips.innerHTML = '';
-      chips.forEach(function (label) {
-        var span = document.createElement('span');
-        span.textContent = label;
-        dom.actionChips.appendChild(span);
+  // Interactive Toy 1: Spawn incoming 3D red cyber-attack missiles
+  var ATTACK_NAMES = ['SQLi Probe', 'XSS Vector', 'JWT Tamper', 'DDoS Flood', 'SSRF Attempt', 'Brute Auth'];
+  function spawnAttackWave(count) {
+    for (var i = 0; i < count; i++) {
+      var a1 = Math.random() * Math.PI * 2;
+      var a2 = (Math.random() - 0.5) * Math.PI * 0.85;
+      var startR = 460 + Math.random() * 180;
+      missiles.push({
+        x: Math.cos(a1) * Math.cos(a2) * startR,
+        y: Math.sin(a2) * startR,
+        z: Math.sin(a1) * Math.cos(a2) * startR,
+        progress: 0,
+        speed: 0.65 + Math.random() * 0.45,
+        label: ATTACK_NAMES[i % ATTACK_NAMES.length]
       });
     }
-
-    if (dom.inspSc) dom.inspSc.textContent = sc.inspCode;
-    if (dom.inspRows) {
-      var rows = ar ? sc.statsAr : sc.statsEn;
-      dom.inspRows.innerHTML = '';
-      rows.forEach(function (pair) {
-        var row = document.createElement('div');
-        row.className = 'sw-insp-row';
-        var k = document.createElement('span');
-        k.textContent = pair[0];
-        var v = document.createElement('strong');
-        v.textContent = pair[1];
-        row.appendChild(k);
-        row.appendChild(v);
-        dom.inspRows.appendChild(row);
-      });
+    if (dom.teleMode) {
+      dom.teleMode.textContent = isAr() ? 'صد هجوم سيبراني حي!' : 'INTERCEPTING ATTACK!';
+      dom.teleMode.className = 'sw-tele-mode is-alert';
     }
-
-    if (dom.pipeline) {
-      var btns = dom.pipeline.querySelectorAll('.sw-clip-btn');
-      btns.forEach(function (b, bi) {
-        b.classList.toggle('is-active', bi === idx);
-      });
-    }
+    pushTelemetryLog(
+      isAr()
+        ? '<b>[إنذار WAF]</b> رصد ' + count + ' هجمات سيبرانية وتفعيل الليزر الدفاعي'
+        : '<b>[WAF ALERT]</b> Inbound ' + count + '-vector attack detected · Counter-lasers live',
+      'is-warn'
+    );
   }
 
-  function buildTimelineClips() {
-    if (!dom.pipeline) return;
+  // Interactive Toy 2: Trigger 10x Golden Traffic Surge
+  function triggerSurge() {
+    surgeTimer = 5.5;
+    velY += (isAr() ? -1 : 1) * 0.045;
+    if (dom.teleMode) {
+      dom.teleMode.textContent = isAr() ? 'تدفق فائق 10× نشط' : '10× HYPER-SURGE LIVE';
+      dom.teleMode.className = 'sw-tele-mode is-surge';
+    }
+    pushTelemetryLog(
+      isAr()
+        ? '<b>[توسع تلقائي]</b> رفع القدرة إلى 142,800 طلب/ث بزمن 0.3ms'
+        : '<b>[AUTOSCALE]</b> Scaled edge pool -> 142,800 req/s · p99 steady at 0.3ms',
+      'is-gold'
+    );
+    playLaserPing(880);
+  }
+
+  function buildStoryTabs() {
+    if (!dom.storyRail) return;
     var ar = isAr();
-    dom.pipeline.innerHTML = '';
-    SCENES.forEach(function (sc, i) {
+    dom.storyRail.innerHTML = '';
+    STAGES.forEach(function (st, idx) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'sw-clip-btn';
-      btn.dataset.clip = String(i);
-      btn.textContent = ar ? sc.clipAr : sc.clipEn;
-      btn.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        dismissCurtain();
-        autoPlaying = false;
-        updatePlayUI();
-        jumpToScene(i);
+      btn.className = 'sw-story-tab' + (idx === stageIndex ? ' is-active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', idx === stageIndex ? 'true' : 'false');
+      btn.textContent = ar ? st.tabAr : st.tabEn;
+
+      var bar = document.createElement('span');
+      bar.className = 'sw-story-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      btn.appendChild(bar);
+
+      btn.addEventListener('click', function () {
+        activateStage(idx, true);
       });
-      dom.pipeline.appendChild(btn);
+      dom.storyRail.appendChild(btn);
     });
   }
 
-  function jumpToScene(i) {
-    var target = i === 0 ? 0.01 : clamp((i + 0.32) / SCENES.length, 0, 0.96);
-    setScrollProgress(target, true);
+  function activateStage(idx, resetTimer) {
+    stageIndex = (idx + STAGES.length) % STAGES.length;
+    if (resetTimer) stageTimer = 0;
+
+    var st = STAGES[stageIndex];
+    var ar = isAr();
+    section.setAttribute('data-stage', String(stageIndex));
+    section.style.setProperty('--sw-stage-accent', st.accent);
+
+    if (dom.chapterBadge) dom.chapterBadge.textContent = ar ? st.badgeAr : st.badgeEn;
+    if (dom.headline) {
+      var lines = ar ? st.titleAr : st.titleEn;
+      dom.headline.innerHTML = '';
+      var l1 = document.createElement('span');
+      l1.textContent = lines[0];
+      var l2 = document.createElement('span');
+      l2.className = 'sw-accent-line';
+      l2.textContent = lines[1];
+      dom.headline.appendChild(l1);
+      dom.headline.appendChild(l2);
+    }
+    if (dom.summary) dom.summary.textContent = ar ? st.descAr : st.descEn;
+
+    if (dom.storyRail) {
+      var tabs = dom.storyRail.querySelectorAll('.sw-story-tab');
+      tabs.forEach(function (t, ti) {
+        var active = ti === stageIndex;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        var b = t.querySelector('.sw-story-bar');
+        if (b) b.style.width = ti < stageIndex ? '100%' : '0%';
+      });
+    }
+
+    var rawLog = ar ? st.logAr : st.logEn;
+    var formatted = rawLog.replace(/^\[([^\]]+)\]/, '<b>[$1]</b>');
+    pushTelemetryLog(formatted, '');
+
+    // On Stage 05 (Cyber Dome), automatically fire a live demo intercept wave!
+    if (stageIndex === 4 && missiles.length === 0) {
+      spawnAttackWave(5);
+    }
+  }
+
+  function syncTopButtons() {
+    var ar = isAr();
+    if (dom.playBtn) {
+      dom.playBtn.setAttribute('aria-pressed', autoPlay ? 'true' : 'false');
+      dom.playBtn.textContent = autoPlay
+        ? (ar ? '❚❚ تشغيل تلقائي' : '❚❚ Auto-Play')
+        : (ar ? '▶ استئناف العرض' : '▶ Play Reel');
+    }
+    if (dom.audioBtn) {
+      dom.audioBtn.setAttribute('aria-pressed', sound.enabled ? 'true' : 'false');
+      dom.audioBtn.textContent = sound.enabled
+        ? (ar ? '♪ الصوت: يعمل' : '♪ Sound: On')
+        : (ar ? '♪ الصوت: صامت' : '♪ Sound: Off');
+    }
   }
 
   function refreshLanguage() {
     var ar = isAr();
-    buildTimelineClips();
-    if (dom.curtainStatus) {
-      dom.curtainStatus.textContent = ar
-        ? 'الأنظمة متصلة · 6 مشاهد · 00:00:54:00'
-        : 'SYSTEMS ONLINE · 6 SCENES · 00:00:54:00';
+    if (dom.liveLabel) {
+      dom.liveLabel.textContent = ar
+        ? 'عرض ثلاثي الأبعاد حي · اسحب لتدوير المجسم 360°'
+        : 'LIVE 3D SYSTEM REEL · DRAG STAGE TO ROTATE 360°';
     }
-    if (dom.enterFilm) dom.enterFilm.textContent = ar ? '▶ شاهد الفيلم' : '▶ WATCH FILM';
-    if (dom.enterSilent) dom.enterSilent.textContent = ar ? 'دخول للموقع ↓' : 'SKIP TO SITE ↓';
-    if (dom.curtainTip) {
-      dom.curtainTip.textContent = ar
-        ? 'اسكرول للطيران داخل المشاهد · أو استخدم مفاتيح [J] [K] [L]'
-        : 'SCROLL TO FLY · PRESS [J] [K] [L] FOR PLAYBACK CONTROL';
+    if (dom.skipBtn) dom.skipBtn.textContent = ar ? 'المحتوى ↓' : 'Portfolio ↓';
+    if (dom.attackBtn) dom.attackBtn.textContent = ar ? '⚡ محاكاة هجوم سيبراني' : '⚡ Simulate Cyber Attack';
+    if (dom.surgeBtn) dom.surgeBtn.textContent = ar ? '🚀 مضاعفة الضغط 10×' : '🚀 10× Traffic Surge';
+    if (dom.hireCta) dom.hireCta.textContent = ar ? 'ابدأ مشروعك ←' : 'Start a Project →';
+    if (dom.teleTitle) dom.teleTitle.textContent = ar ? 'القياسات الحية' : 'LIVE TELEMETRY';
+    if (dom.teleMode && missiles.length === 0 && surgeTimer <= 0) {
+      dom.teleMode.textContent = ar ? 'مستقر · 60 FPS' : 'NOMINAL · 60 FPS';
     }
-    if (dom.musicBtn) dom.musicBtn.textContent = ar ? 'الموسيقى' : 'MUSIC';
-    if (dom.sfxBtn) dom.sfxBtn.textContent = ar ? 'المؤثرات' : 'SFX';
-    if (dom.hireBtn) dom.hireBtn.textContent = ar ? 'وظفني الآن' : 'Hire me';
-    if (dom.skipBtn) dom.skipBtn.textContent = ar ? 'تخطي ↓' : 'Skip ↓';
-    if (dom.inspLabel) dom.inspLabel.textContent = ar ? 'فاحص التشغيل' : 'RUNTIME INSPECTOR';
-    if (dom.ctaHire) dom.ctaHire.textContent = ar ? 'ابدأ مشروعك معي ←' : 'Start a Project →';
-    if (dom.ctaLab) dom.ctaLab.textContent = ar ? 'استكشف الموقع والمعمل ↓' : 'Explore Site & Lab ↓';
+    if (dom.lblRps) dom.lblRps.textContent = ar ? 'معدل الطلبات' : 'Throughput';
+    if (dom.lblLat) dom.lblLat.textContent = ar ? 'زمن الاستجابة' : 'Query p99';
+    if (dom.lblSec) dom.lblSec.textContent = ar ? 'هجمات مصدودة' : 'Threats Blocked';
 
-    var curIdx = activeIdx >= 0 ? activeIdx : 0;
-    activeIdx = -1;
-    syncSceneHUD(curIdx, smoothProgress, 0.5);
+    syncTopButtons();
+    buildStoryTabs();
+    logItems = [];
+    activateStage(stageIndex, false);
   }
 
   function resize() {
     var rect = canvas.parentElement.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(320, Math.round(rect.width));
-    height = Math.max(240, Math.round(rect.height));
+    height = Math.max(360, Math.round(rect.height));
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
   }
 
-  function renderFrame(progress, vel) {
-    ctx.save();
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#05060a';
-    ctx.fillRect(0, 0, width, height);
+  // 3D rotation + perspective projection centered on hologram focal zone
+  function project3D(x, y, z, cx, cy, fov) {
+    var cosY = Math.cos(rotY);
+    var sinY = Math.sin(rotY);
+    var x1 = x * cosY + z * sinY;
+    var z1 = -x * sinY + z * cosY;
 
-    var n = SCENES.length;
-    var scaled = clamp(progress, 0, 0.9999) * n;
-    var idx = Math.floor(scaled);
-    var localT = scaled - idx;
-    var sc = SCENES[idx];
-    var img = images[idx];
+    var cosX = Math.cos(rotX);
+    var sinX = Math.sin(rotX);
+    var y2 = y * cosX - z1 * sinX;
+    var z2 = y * sinX + z1 * cosX;
 
-    // Dwell hold -> accelerate smoothly into portal seam at localT > 0.68
-    var transitionStart = 0.68;
-    var inSeam = localT > transitionStart && idx < n - 1;
-    var seamT = inSeam ? (localT - transitionStart) / (1 - transitionStart) : 0;
-    var easedSeam = seamT * seamT * (3 - 2 * seamT);
+    var camDist = 660;
+    var depth = camDist - z2;
+    if (depth < 80) return null;
+    var scale = fov / depth;
+    return {
+      x: cx + x1 * scale,
+      y: cy + y2 * scale,
+      s: scale,
+      z: z2
+    };
+  }
 
-    // Subtle Steadicam dolly zoom + pointer parallax
-    var breath = reducedMotion ? 0 : Math.sin(filmTime * 0.7) * 0.012;
-    var baseZoom = 1.03 + localT * 0.14 + breath + easedSeam * 1.45;
-    var driftX = smoothPX * -22;
-    var driftY = smoothPY * -14;
+  function renderStageExtras(cx, cy, fov) {
+    // Stage 0: Great-circle parabolic fiber arcs from Cairo HQ to 7 global cities!
+    if (stageIndex === 0) {
+      var pCairo3 = latLonToXYZ(CAIRO.lat, CAIRO.lon, R_GLOBE + 3);
+      var projCairo = project3D(pCairo3.x, pCairo3.y, pCairo3.z, cx, cy, fov);
 
-    if (inSeam) {
-      var nextSc = SCENES[idx + 1];
-      var nextImg = images[idx + 1];
+      for (var h = 0; h < HUBS.length; h++) {
+        var hub = HUBS[h];
+        var pHub3 = latLonToXYZ(hub.lat, hub.lon, R_GLOBE + 3);
+        var midX = (pCairo3.x + pHub3.x) * 0.5;
+        var midY = (pCairo3.y + pHub3.y) * 0.5;
+        var midZ = (pCairo3.z + pHub3.z) * 0.5;
+        var midLen = Math.hypot(midX, midY, midZ) || 1;
+        var lift = R_GLOBE * (1.28 + (h % 3) * 0.08);
+        var ctrl3 = {
+          x: (midX / midLen) * lift,
+          y: (midY / midLen) * lift,
+          z: (midZ / midLen) * lift
+        };
 
-      // 1) Outgoing scene rockets forward into its center portal
-      drawCoverAt(img, sc.focalX, sc.focalY, baseZoom, driftX * (1 - easedSeam), driftY * (1 - easedSeam), 1 - easedSeam * 0.25, null);
+        ctx.save();
+        ctx.strokeStyle = surgeTimer > 0 ? 'rgba(250, 204, 21, 0.55)' : 'rgba(56, 189, 248, 0.38)';
+        ctx.lineWidth = surgeTimer > 0 ? 1.8 : 1.3;
+        ctx.beginPath();
+        var started = false;
+        for (var seg = 0; seg <= 18; seg++) {
+          var t = seg / 18;
+          var omt = 1 - t;
+          var ax = omt * omt * pCairo3.x + 2 * omt * t * ctrl3.x + t * t * pHub3.x;
+          var ay = omt * omt * pCairo3.y + 2 * omt * t * ctrl3.y + t * t * pHub3.y;
+          var az = omt * omt * pCairo3.z + 2 * omt * t * ctrl3.z + t * t * pHub3.z;
+          var pr = project3D(ax, ay, az, cx, cy, fov);
+          if (!pr) continue;
+          if (!started) {
+            ctx.moveTo(pr.x, pr.y);
+            started = true;
+          } else {
+            ctx.lineTo(pr.x, pr.y);
+          }
+        }
+        ctx.stroke();
 
-      // 2) Incoming scene opens cleanly THROUGH the exact portal vanishing point!
-      var maxRad = Math.hypot(width, height) * 0.85;
-      var portalRadius = Math.pow(easedSeam, 0.75) * maxRad;
-      var nextZoom = 1.24 - easedSeam * 0.21;
-      drawCoverAt(nextImg, nextSc.focalX, nextSc.focalY, nextZoom, driftX * easedSeam, driftY * easedSeam, clamp(easedSeam * 1.35, 0, 1), portalRadius);
+        // Streaking data comet along arc
+        var speedMult = surgeTimer > 0 ? 2.6 : 0.85;
+        var ct = (clock * speedMult + h * 0.17) % 1;
+        var oc = 1 - ct;
+        var cx3 = oc * oc * pCairo3.x + 2 * oc * ct * ctrl3.x + ct * ct * pHub3.x;
+        var cy3 = oc * oc * pCairo3.y + 2 * oc * ct * ctrl3.y + ct * ct * pHub3.y;
+        var cz3 = oc * oc * pCairo3.z + 2 * oc * ct * ctrl3.z + ct * ct * pHub3.z;
+        var cProj = project3D(cx3, cy3, cz3, cx, cy, fov);
+        if (cProj && cProj.z > -120) {
+          var cSize = 18 * cProj.s;
+          ctx.drawImage(SPRITES.gold, cProj.x - cSize * 0.5, cProj.y - cSize * 0.5, cSize, cSize);
+        }
 
-      // 3) Portal flash & VFX bridge across the seam
-      var fx = width * sc.focalX;
-      var fy = height * sc.focalY;
-      renderSceneFX(idx, sc, localT, fx, fy, 1 - easedSeam);
-      renderSceneFX(idx + 1, nextSc, 0, width * nextSc.focalX, height * nextSc.focalY, easedSeam);
-      renderSeamFlare(sc, nextSc, easedSeam, fx, fy);
-    } else {
-      drawCoverAt(img, sc.focalX, sc.focalY, baseZoom, driftX, driftY, 1, null);
-      renderSceneFX(idx, sc, localT, width * sc.focalX, height * sc.focalY, 1);
+        // Hub city callout tag when on front hemisphere
+        var hubProj = project3D(pHub3.x, pHub3.y, pHub3.z, cx, cy, fov);
+        if (hubProj && hubProj.z > 25) {
+          ctx.font = '700 11px "JetBrains Mono", monospace';
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.82)';
+          ctx.fillText(hub.name, hubProj.x + 7, hubProj.y + 3);
+        }
+        ctx.restore();
+      }
+
+      if (projCairo && projCairo.z > -30) {
+        var pulseR = (14 + Math.sin(clock * 5) * 4) * projCairo.s;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(projCairo.x, projCairo.y, pulseR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.font = '800 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText('● CAIRO HQ', projCairo.x + pulseR + 6, projCairo.y + 4);
+        ctx.restore();
+      }
     }
 
-    // Subtle velocity hyperspace edge lines when user scrolls quickly
-    var absVel = Math.abs(vel);
-    if (!reducedMotion && absVel > 0.0025) {
-      var fxV = width * sc.focalX;
-      var fyV = height * sc.focalY;
+    // Stage 3: Vertical laser data elevators connecting DB -> API -> UI planes
+    if (stageIndex === 3) {
+      var pillars = [[-110, -110], [110, -110], [-110, 110], [110, 110], [0, 0]];
       ctx.save();
-      ctx.strokeStyle = sc.accent;
-      ctx.globalAlpha = clamp(absVel * 24, 0, 0.45);
-      ctx.lineWidth = 1.5;
-      for (var k = 0; k < 18; k++) {
-        var ang = (k / 18) * Math.PI * 2 + filmTime * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(fxV + Math.cos(ang) * width * 0.14, fyV + Math.sin(ang) * height * 0.14);
-        ctx.lineTo(fxV + Math.cos(ang) * width * 0.65, fyV + Math.sin(ang) * height * 0.65);
-        ctx.stroke();
+      for (var p = 0; p < pillars.length; p++) {
+        var px = pillars[p][0];
+        var pz = pillars[p][1];
+        var bot = project3D(px, 135, pz, cx, cy, fov);
+        var top = project3D(px, -135, pz, cx, cy, fov);
+        if (bot && top) {
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.32)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(bot.x, bot.y);
+          ctx.lineTo(top.x, top.y);
+          ctx.stroke();
+
+          var elevT = (clock * (surgeTimer > 0 ? 2.4 : 0.9) + p * 0.22) % 1;
+          var ey = lerp(135, -135, elevT);
+          var ep = project3D(px, ey, pz, cx, cy, fov);
+          if (ep) {
+            var es = 20 * ep.s;
+            ctx.drawImage(SPRITES.gold, ep.x - es * 0.5, ep.y - es * 0.5, es, es);
+          }
+        }
       }
       ctx.restore();
     }
-
-    ctx.restore();
-    drawAudioWaveform(progress);
-    syncSceneHUD(idx, progress, localT);
   }
+
+  function renderMissilesAndSparks(dt, cx, cy, fov) {
+    // Advance & render incoming red cyber-attack missiles + automated defense lasers
+    for (var m = missiles.length - 1; m >= 0; m--) {
+      var ms = missiles[m];
+      ms.progress += dt * ms.speed;
+      var curX = lerp(ms.x, 0, ms.progress);
+      var curY = lerp(ms.y, 0, ms.progress);
+      var curZ = lerp(ms.z, 0, ms.progress);
+
+      var tailT = Math.max(0, ms.progress - 0.14);
+      var tx = lerp(ms.x, 0, tailT);
+      var ty = lerp(ms.y, 0, tailT);
+      var tz = lerp(ms.z, 0, tailT);
+
+      var pHead = project3D(curX, curY, curZ, cx, cy, fov);
+      var pTail = project3D(tx, ty, tz, cx, cy, fov);
+
+      if (pHead && pTail) {
+        ctx.save();
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(pTail.x, pTail.y);
+        ctx.lineTo(pHead.x, pHead.y);
+        ctx.stroke();
+
+        var hs = 22 * pHead.s;
+        ctx.drawImage(SPRITES.crimson, pHead.x - hs * 0.5, pHead.y - hs * 0.5, hs, hs);
+
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#fda4af';
+        ctx.fillText(ms.label, pHead.x + 8, pHead.y - 6);
+        ctx.restore();
+      }
+
+      // Intercept at perimeter (progress >= 0.54) with emerald defense laser + explosion!
+      if (ms.progress >= 0.54) {
+        var pOrigin = project3D(curX * 0.35, curY * 0.35, curZ * 0.35, cx, cy, fov);
+        if (pOrigin && pHead) {
+          ctx.save();
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(pOrigin.x, pOrigin.y);
+          ctx.lineTo(pHead.x, pHead.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Spawn 20 3D spark particles at impact point
+        for (var s = 0; s < 20; s++) {
+          explosions.push({
+            x: curX,
+            y: curY,
+            z: curZ,
+            vx: (Math.random() - 0.5) * 260,
+            vy: (Math.random() - 0.5) * 260,
+            vz: (Math.random() - 0.5) * 260,
+            life: 1,
+            sprite: s % 2 === 0 ? 'emerald' : 'gold'
+          });
+        }
+
+        blockedCount++;
+        shakeMag = 5.5;
+        playLaserPing(540);
+        missiles.splice(m, 1);
+
+        if (missiles.length === 0) {
+          pushTelemetryLog(
+            isAr()
+              ? '<b>[درع نشط]</b> تم تدمير جميع الهجمات بنجاح · 0 اختراق'
+              : '<b>[SHIELD]</b> All attack vectors neutralized · 0 breaches',
+            ''
+          );
+          if (dom.teleMode && surgeTimer <= 0) {
+            dom.teleMode.textContent = isAr() ? 'مستقر · 60 FPS' : 'NOMINAL · 60 FPS';
+            dom.teleMode.className = 'sw-tele-mode';
+          }
+        }
+      }
+    }
+
+    // Render 3D explosion sparks
+    for (var e = explosions.length - 1; e >= 0; e--) {
+      var ex = explosions[e];
+      ex.x += ex.vx * dt;
+      ex.y += ex.vy * dt;
+      ex.z += ex.vz * dt;
+      ex.life -= dt * 1.65;
+      if (ex.life <= 0) {
+        explosions.splice(e, 1);
+        continue;
+      }
+      var ep = project3D(ex.x, ex.y, ex.z, cx, cy, fov);
+      if (ep) {
+        ctx.save();
+        ctx.globalAlpha = ex.life;
+        var sz = 18 * ep.s * ex.life;
+        ctx.drawImage(SPRITES[ex.sprite], ep.x - sz * 0.5, ep.y - sz * 0.5, sz, sz);
+        ctx.restore();
+      }
+    }
+  }
+
+  function updateTelemetryNumbers(dt) {
+    if (surgeTimer > 0) {
+      surgeTimer = Math.max(0, surgeTimer - dt);
+      if (surgeTimer === 0 && dom.teleMode && missiles.length === 0) {
+        dom.teleMode.textContent = isAr() ? 'مستقر · 60 FPS' : 'NOMINAL · 60 FPS';
+        dom.teleMode.className = 'sw-tele-mode';
+      }
+    }
+
+    var targetRps = surgeTimer > 0 ? 142800 : 14280;
+    baseRps = lerp(baseRps, targetRps + Math.sin(clock * 3.2) * 420, 0.1);
+
+    if (dom.valRps) {
+      dom.valRps.textContent = Math.round(baseRps).toLocaleString() + (isAr() ? ' طلب/ث' : ' req/s');
+    }
+    if (dom.valLat) {
+      dom.valLat.textContent = (surgeTimer > 0 ? '0.3' : '0.4') + ' ms';
+    }
+    if (dom.valSec) {
+      dom.valSec.textContent = blockedCount.toLocaleString();
+    }
+  }
+
+  var projectedBuffer = [];
 
   function tick(now) {
-    var dt = Math.min(0.05, (now - lastRaf) / 1000);
-    lastRaf = now;
-    if (!reducedMotion) filmTime += dt;
-
-    if (autoPlaying && !reducedMotion) {
-      var rw = getRunway();
-      var nextP = smoothProgress + dt / 42;
-      if (nextP >= 0.96) {
-        nextP = 0.96;
-        autoPlaying = false;
-        updatePlayUI();
-      }
-      window.scrollTo({ top: rw.top + rw.maxDist * nextP, behavior: 'auto' });
-    }
-
-    var rwNow = getRunway();
-    var rect = section.getBoundingClientRect();
-    var scrolled = -rect.top;
-    targetProgress = clamp(scrolled / rwNow.maxDist, 0, 1);
-
-    if (targetProgress > 0.025 && !curtainDismissed) {
-      dismissCurtain();
-    }
-
-    smoothProgress = reducedMotion ? targetProgress : lerp(smoothProgress, targetProgress, 0.14);
-    smoothPX = lerp(smoothPX, pointerX, 0.08);
-    smoothPY = lerp(smoothPY, pointerY, 0.08);
-
-    var vel = smoothProgress - lastProgress;
-    lastProgress = smoothProgress;
-
-    renderFrame(smoothProgress, vel);
     requestAnimationFrame(tick);
+    if (!isVisible) {
+      lastTick = now;
+      return;
+    }
+
+    var dt = Math.min(0.05, (now - lastTick) / 1000);
+    lastTick = now;
+    if (!reducedMotion) clock += dt;
+
+    // Auto-advance 5-stage showreel smoothly!
+    if (autoPlay && !dragging) {
+      stageTimer += dt;
+      if (dom.storyRail) {
+        var activeTab = dom.storyRail.querySelectorAll('.sw-story-tab')[stageIndex];
+        var bar = activeTab && activeTab.querySelector('.sw-story-bar');
+        if (bar) {
+          bar.style.width = clamp((stageTimer / STAGE_DURATION) * 100, 0, 100).toFixed(1) + '%';
+        }
+      }
+      if (stageTimer >= STAGE_DURATION) {
+        activateStage(stageIndex + 1, true);
+      }
+    }
+
+    // Smooth 360° orbit rotation + inertia
+    if (!dragging && !reducedMotion) {
+      var spinBase = surgeTimer > 0 ? 0.62 : 0.22;
+      rotY += spinBase * dt + velY;
+      rotX = lerp(rotX, 0.22, 0.03) + velX;
+      velY *= 0.93;
+      velX *= 0.93;
+    }
+
+    shakeMag = lerp(shakeMag, 0, 0.16);
+    var shakeX = (Math.random() - 0.5) * shakeMag;
+    var shakeY = (Math.random() - 0.5) * shakeMag;
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Deep theatrical dark-space background + soft canvas core illumination
+    ctx.fillStyle = '#030611';
+    ctx.fillRect(0, 0, width, height);
+
+    var desktopOffset = width > 960 ? (isAr() ? -width * 0.11 : width * 0.11) : 0;
+    var cx = width * 0.5 + desktopOffset + shakeX;
+    var cy = height * 0.5 + shakeY;
+    var fov = Math.min(width, height) * (width < 760 ? 0.76 : 0.72);
+
+    // Soft atmospheric core glow painted directly inside canvas
+    var coreGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.min(width, height) * 0.48);
+    if (missiles.length > 0) {
+      coreGlow.addColorStop(0, 'rgba(244, 63, 94, 0.18)');
+    } else if (surgeTimer > 0) {
+      coreGlow.addColorStop(0, 'rgba(245, 158, 11, 0.22)');
+    } else {
+      coreGlow.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+    }
+    coreGlow.addColorStop(1, 'rgba(3, 6, 17, 0)');
+    ctx.fillStyle = coreGlow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Morph particles smoothly toward current stage's 3D sculpture & project
+    projectedBuffer.length = 0;
+    var morphLerp = reducedMotion ? 1 : 0.085;
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      var tgt = p.targets[stageIndex];
+      var floatWave = reducedMotion ? 0 : Math.sin(clock * 2.1 + p.seed) * 2.4;
+
+      p.x = lerp(p.x, tgt.x, morphLerp);
+      p.y = lerp(p.y, tgt.y + floatWave, morphLerp);
+      p.z = lerp(p.z, tgt.z, morphLerp);
+      p.sprite = tgt.sprite;
+      p.size = lerp(p.size, tgt.size, 0.1);
+
+      var pr = project3D(p.x, p.y, p.z, cx, cy, fov);
+      if (!pr) continue;
+
+      // Subtle magnetic cursor ripple when visitor hovers over the 3D hologram
+      var dx = pr.x - hoverX;
+      var dy = pr.y - hoverY;
+      var distSq = dx * dx + dy * dy;
+      if (distSq < 8100 && distSq > 1) {
+        var push = (1 - Math.sqrt(distSq) / 90) * 18;
+        var inv = 1 / Math.sqrt(distSq);
+        pr.x += dx * inv * push;
+        pr.y += dy * inv * push;
+      }
+
+      projectedBuffer.push({
+        x: pr.x,
+        y: pr.y,
+        s: pr.s * p.size,
+        z: pr.z,
+        sprite: surgeTimer > 0 && i % 3 === 0 ? 'gold' : p.sprite
+      });
+    }
+
+    // Additive volumetric bokeh rendering
+    ctx.globalCompositeOperation = 'lighter';
+    for (var j = 0; j < projectedBuffer.length; j++) {
+      var item = projectedBuffer[j];
+      var drawSize = clamp(item.s * 14, 3, 28);
+      var alpha = clamp((item.z + 280) / 520, 0.16, 0.95);
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(
+        SPRITES[item.sprite] || SPRITES.cyan,
+        item.x - drawSize * 0.5,
+        item.y - drawSize * 0.5,
+        drawSize,
+        drawSize
+      );
+    }
+
+    ctx.globalAlpha = 1;
+    renderStageExtras(cx, cy, fov);
+    renderMissilesAndSparks(dt, cx, cy, fov);
+
+    ctx.restore();
+    updateTelemetryNumbers(dt);
   }
 
-  // Preload 6 scene frames
-  SCENES.forEach(function (sc, idx) {
-    var img = new Image();
-    img.decoding = 'async';
-    img.onload = function () { loadedCount++; };
-    img.src = sc.imgSrc;
-    images[idx] = img;
+  // Pointer drag-to-orbit & hover magnetic wave
+  canvas.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
+    canvas.classList.add('is-dragging');
   });
 
-  // Curtain Actions (100% silent by default; sound starts only via MUSIC / SFX controls)
-  if (dom.enterFilm) {
-    dom.enterFilm.addEventListener('click', function () {
-      dismissCurtain();
-      autoPlaying = true;
-      updatePlayUI();
-    });
-  }
+  window.addEventListener('pointermove', function (e) {
+    var rect = canvas.getBoundingClientRect();
+    hoverX = e.clientX - rect.left;
+    hoverY = e.clientY - rect.top;
 
-  if (dom.enterSilent) {
-    dom.enterSilent.addEventListener('click', function () {
-      dismissCurtain();
-      autoPlaying = false;
-      updatePlayUI();
-      var home = document.getElementById('home');
-      if (home) home.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
-  }
+    if (!dragging) return;
+    var dx = e.clientX - lastDragX;
+    var dy = e.clientY - lastDragY;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
 
+    rotY += dx * 0.0065;
+    rotX = clamp(rotX + dy * 0.005, -1.1, 1.1);
+    velY = dx * 0.0012;
+    velX = dy * 0.0008;
+  }, { passive: true });
+
+  var endDrag = function () {
+    if (!dragging) return;
+    dragging = false;
+    canvas.classList.remove('is-dragging');
+  };
+  window.addEventListener('pointerup', endDrag, { passive: true });
+  window.addEventListener('pointercancel', endDrag, { passive: true });
+
+  // Interactive Buttons
   if (dom.playBtn) {
     dom.playBtn.addEventListener('click', function () {
-      dismissCurtain();
-      autoPlaying = !autoPlaying;
-      if (autoPlaying && smoothProgress >= 0.94) setScrollProgress(0.01, false);
-      updatePlayUI();
+      autoPlay = !autoPlay;
+      syncTopButtons();
     });
   }
 
-  if (dom.musicBtn) {
-    dom.musicBtn.addEventListener('click', function () {
-      setMusic(!audio.musicOn);
+  if (dom.audioBtn) {
+    dom.audioBtn.addEventListener('click', toggleSound);
+  }
+
+  if (dom.attackBtn) {
+    dom.attackBtn.addEventListener('click', function () {
+      spawnAttackWave(10);
     });
   }
 
-  if (dom.sfxBtn) {
-    dom.sfxBtn.addEventListener('click', function () {
-      if (!audio.sfxOn) ensureAudio();
-      audio.sfxOn = !audio.sfxOn;
-      dom.sfxBtn.setAttribute('aria-pressed', audio.sfxOn ? 'true' : 'false');
-    });
+  if (dom.surgeBtn) {
+    dom.surgeBtn.addEventListener('click', triggerSurge);
   }
 
-  if (dom.skipBtn) {
-    dom.skipBtn.addEventListener('click', function () {
-      dismissCurtain();
-      autoPlaying = false;
-      updatePlayUI();
-      var home = document.getElementById('home');
-      if (home) home.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    });
+  // Pause RAF rendering when scrolled completely out of viewport
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0]) isVisible = entries[0].isIntersecting;
+    }, { threshold: 0.02 }).observe(section);
   }
-
-  // Click / scrub along bottom NLE track
-  if (dom.tracksWrap) {
-    var scrubFromClientX = function (cx) {
-      var r = dom.tracksWrap.getBoundingClientRect();
-      var raw = clamp((cx - r.left) / Math.max(1, r.width), 0, 1);
-      var p = isAr() ? 1 - raw : raw;
-      dismissCurtain();
-      autoPlaying = false;
-      updatePlayUI();
-      setScrollProgress(p, false);
-    };
-    dom.tracksWrap.addEventListener('click', function (ev) {
-      if (ev.target && ev.target.closest('.sw-clip-btn')) return;
-      scrubFromClientX(ev.clientX);
-    });
-  }
-
-  // Keyboard J / K / L playback control (matching NLE editor workflow)
-  document.addEventListener('keydown', function (ev) {
-    var tag = ev.target && ev.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (window.scrollY > section.offsetTop + section.offsetHeight - 100) return;
-
-    var key = ev.key.toLowerCase();
-    if (key === 'k' || (key === ' ' && curtainDismissed)) {
-      ev.preventDefault();
-      dismissCurtain();
-      autoPlaying = !autoPlaying;
-      updatePlayUI();
-    } else if (key === 'l') {
-      dismissCurtain();
-      jumpToScene(clamp((activeIdx >= 0 ? activeIdx : 0) + 1, 0, SCENES.length - 1));
-    } else if (key === 'j') {
-      dismissCurtain();
-      jumpToScene(clamp((activeIdx >= 0 ? activeIdx : 0) - 1, 0, SCENES.length - 1));
-    }
-  });
-
-  // Hand back control immediately when manual wheel / touch occurs
-  var yieldToManualScroll = function () {
-    if (autoPlaying) {
-      autoPlaying = false;
-      updatePlayUI();
-    }
-  };
-  window.addEventListener('wheel', yieldToManualScroll, { passive: true });
-  window.addEventListener('touchstart', yieldToManualScroll, { passive: true });
-
-  section.addEventListener('pointermove', function (e) {
-    if (reducedMotion) return;
-    pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-    pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-  }, { passive: true });
 
   if (window.MutationObserver) {
     new MutationObserver(function (muts) {
@@ -968,8 +1065,8 @@
   }
 
   window.addEventListener('resize', resize, { passive: true });
+  initParticles();
   resize();
   refreshLanguage();
-  updatePlayUI();
   requestAnimationFrame(tick);
 })();
