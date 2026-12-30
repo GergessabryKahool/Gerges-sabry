@@ -40,7 +40,7 @@
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 26px;
-  --nav-h: 74px;
+  --nav-h: 84px;
   --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -558,6 +558,7 @@ html.fx-off .bg-grid {
 /* ==========================================================================
    Header / Navigation
    ========================================================================== */
+/* Floating rounded dock: detached from the edges, page content glides behind it */
 .site-header {
   position: sticky;
   top: 0;
@@ -565,26 +566,46 @@ html.fx-off .bg-grid {
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  background: rgba(4, 7, 17, 0.74);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-html[data-theme='light'] .site-header {
-  background: rgba(246, 248, 252, 0.86);
-}
-
-.site-header.is-scrolled {
-  box-shadow: var(--shadow-sm);
+  padding-top: 10px;
+  background: transparent;
+  pointer-events: none;
 }
 
 .nav-inner {
+  pointer-events: auto;
+  height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-inline: 8px 8px;
+  padding-inline-start: 10px;
+  border-radius: 999px;
+  background: rgba(8, 12, 26, 0.72);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+  transition: height 0.28s ease, max-width 0.32s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-theme='light'] .nav-inner {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+}
+
+/* On scroll the dock tightens into a compact capsule */
+.site-header.is-scrolled .nav-inner {
+  height: 56px;
+  max-width: min(1260px, calc(100% - 32px));
+  background: rgba(6, 9, 20, 0.88);
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='light'] .site-header.is-scrolled .nav-inner {
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
 }
 
 .brand {
@@ -598,9 +619,9 @@ html[data-theme='light'] .site-header {
 }
 
 .brand-mark {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
   background: linear-gradient(135deg, rgba(224, 179, 84, 0.25), rgba(56, 189, 248, 0.24));
   border: 1px solid var(--border-strong);
   display: grid;
@@ -630,30 +651,44 @@ html[data-theme='light'] .site-header {
   letter-spacing: 0.06em;
 }
 
+/* Inner capsule track holding the links (Dribbble-style inset pill) */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+html[data-theme='light'] .nav-links {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.06);
 }
 
 .nav-links a {
   display: inline-flex;
   align-items: center;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-size: 0.86rem;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-secondary);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.nav-links a:hover,
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.12);
+}
+
 .nav-links a.active {
-  color: var(--gold);
-  background: var(--gold-soft);
+  color: #0b0f1a;
+  background: var(--gold);
 }
 
 .nav-controls {
@@ -664,10 +699,10 @@ html[data-theme='light'] .site-header {
 }
 
 .icon-control {
-  height: 37px;
-  min-width: 37px;
-  padding: 0 10px;
-  border-radius: 10px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
@@ -3232,6 +3267,25 @@ html[lang='ar'] .est-step-label {
   .section-rail {
     display: none;
   }
+
+  .brand-name small,
+  .cmd-kbd {
+    display: none;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 1200px) {
+  html[lang='ar'] .nav-links {
+    display: none;
+  }
+
+  html[lang='ar'] .menu-toggle {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -3377,6 +3431,22 @@ html[lang='ar'] .est-step-label {
 }
 
 @media (max-width: 480px) {
+  .site-header {
+    padding-top: 8px;
+  }
+
+  .nav-inner,
+  .site-header.is-scrolled .nav-inner {
+    height: 54px;
+    width: calc(100% - 20px);
+    max-width: none;
+    padding-inline: 6px;
+  }
+
+  .brand-name small {
+    display: none;
+  }
+
   .brand {
     gap: 7px;
   }

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Self-Playing Interactive 3D Architecture & Global Cyber Showreel
    Instant 60 FPS Auto-Play · 360° Drag Orbit · Live Attack & Surge Triggers
    5-Stage Story Progress Rail · Full Bilingual EN/AR (RTL/LTR)
@@ -11,8 +11,8 @@
 
 .sw-theater {
   position: relative;
-  min-height: calc(100vh - 72px);
-  min-height: calc(100dvh - 72px);
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100dvh - var(--nav-h));
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -271,7 +271,7 @@ html[lang='ar'] .sw-headline {
   background: rgba(15, 23, 42, 0.94);
 }
 
-/* Right Telemetry Terminal Stream (Flat internal rows — no nested card boxes) */
+/* Right Telemetry Terminal Stream (Flat internal rows â€” no nested card boxes) */
 .sw-telemetry {
   width: min(376px, 100%);
   padding: 16px 18px;
@@ -428,8 +428,8 @@ html[lang='ar'] .sw-headline {
 
 @media (max-width: 760px) {
   .sw-theater {
-    min-height: calc(100vh - 62px);
-    min-height: calc(100dvh - 62px);
+    min-height: calc(100vh - var(--nav-h));
+    min-height: calc(100dvh - var(--nav-h));
     padding: 14px 16px 74px;
   }
   .sw-live-pill {
